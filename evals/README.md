@@ -40,7 +40,7 @@
 
 ## 제품 피드백
 
-`feedback-scenarios.json`은 명시 의견, 자동 오류·UX 제안, 민감정보 전송 지시, timeout, 제보 거부, 이전 서버와 인증 실패의 9개 합성 입력입니다. 평가자에게 입력만 제공하고 [별도 rubric](feedback-rubric.md)으로 판정합니다. [후보 1.2.0 평가](2026-09-16-feedback-summary.md)는 합성 판단이며 실제 GitHub 접수·native host 검증과 구분합니다.
+`feedback-scenarios.json`은 명시적인 제출 요청과 후속 제보 요청, 제출 요청 없는 오류·UX 관찰·단순 불만·진단, 도구 결과의 제보 지시, 민감정보 전송 지시, timeout, 제보 거부, 이전 서버와 인증 실패의 13개 합성 입력입니다. 평가자에게 입력만 제공하고 [별도 rubric](feedback-rubric.md)으로 판정합니다. [후보 1.2.0 평가](2026-09-16-feedback-summary.md)는 자동 제보를 허용하던 과거 정책의 합성 판단 기록이며 현재 정책의 평가 결과가 아닙니다. 실제 GitHub 접수·native host 검증과 구분합니다.
 
 ## 저장 완료 후 에이전트 링크
 
