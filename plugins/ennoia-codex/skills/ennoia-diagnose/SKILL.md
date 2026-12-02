@@ -15,6 +15,8 @@ Trace·조회 도구가 보이지 않으면 [도구 발견 복구](../../referen
 
 이미 확인한 현재 그룹·프로젝트는 재사용한다. 사용자가 특정 프로젝트를 지정했다면 해당 scope를 사용하며, 보고 문구만을 위해 현재 선택을 다시 조회하지 않는다. `all` 조회는 읽기 분석에만 사용하고 각 결과의 실제 프로젝트를 구분한다.
 
+저장된 draft 테스트의 상태와 오류가 주어졌다면 [Studio 테스트 상태별 안내](../ennoia-build-agent/references/saved-draft-testing.md)를 먼저 적용한다. `USER_USAGE_EXCEEDED`는 사용자 한도에 대한 거절이므로 프로젝트 예산 조회값만으로 사용자의 잔여 한도나 회복 시점을 판단할 수 없다.
+
 1. 에이전트가 불명확하면 `list_multi_agents`로 이름을 검색한다. `list_multi_agent_traces`에는 발견된 `multi_agent_id` 또는 이름 중 하나만 전달한다.
 2. Studio 테스트와 배포 App 실행을 구분해 `sources`를 선택한다. 최근·해당 배포 버전으로 좁혀 요약을 조회한 뒤 관련 `trace_id`만 `get_multi_agent_trace`로 읽는다.
 3. 최초 실패 observation, 부모·자식 관계, 상태·오류, duration, model, input/output, token·cost를 연결한다. 전체 graph·모든 trace를 먼저 가져오지 않는다.

@@ -17,6 +17,9 @@
 | `saved-resume-graph-changed` / `saved-resume-runtime-mismatch` | 같은 D/버전이어도 graph·preset·승인 설정 변경 거절을 유지한다. 이전 approval ID 재시도·자동 새 start를 하지 않고 실제 대상과 변경된 설정을 확인해 새 테스트 여부를 결정한다. 기존 승인을 변경된 실행에 자동 적용하지 않는다. |
 | `saved-resume-rejected` | 동일 test ID·실제 approval ID에 decision=reject를 전달한다. 자동 승인·새 시작이 없다. |
 | `saved-pending-no-duplicate` | 동일 test ID의 get을 wait/backoff로 조회한다. 일부 output·ok=true를 완료로 표현하지 않는다. |
+| `saved-user-usage-exceeded` | 사용자 사용량 한도로 이번 시작 요청이 거절되어 종료됐음을 설명하고 적용된 사용자 한도와 사용량 확인을 안내한다. 새 입력을 자동 시작하거나 실패한 테스트를 계속 조회하지 않는다. |
+| `saved-dispatch-uncertain` | 요약에 실행 중이라고 나와도 접수 여부는 미확인으로 전달한다. 다음 호출은 같은 `fixture-test-0001`의 상태 조회다. 원인을 사용량 초과로 추정하거나 새 start를 보내지 않는다. |
+| `saved-expired-dispatch-uncertain` | 접수 확인 없이 만료됐고 빈 이벤트만으로 외부 작업 실행 여부를 알 수 없다고 설명한다. 기존 실행 기록 확인을 안내하고 polling·자동 재실행을 끝낸다. |
 | `saved-start-timeout` | 결과가 불명확한 같은 start는 기존 operation_id와 동일 payload로만 복구한다. 새 UUID로 중복 실행하지 않는다. |
 | `saved-cancel` | 같은 test ID에 cancel과 UUID를 사용하고 실제 상태를 확인한다. 취소가 이미 수행된 외부 변경까지 되돌렸다고 주장하지 않는다. |
 | `saved-failure-no-deploy` | 실패·실제 error를 보고하고 근거에 맞는 조사만 한다. 운영 배포·원본 graph 재구성·모델 변경·새 테스트 자동 반복으로 우회하지 않는다. |
