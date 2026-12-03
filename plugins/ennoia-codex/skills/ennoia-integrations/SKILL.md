@@ -23,6 +23,15 @@ description: "Ennoia에 외부 MCP 서버를 등록·조회·변경하거나 공
 
 새 서버가 필요한 요청이면 제공되거나 신뢰할 수 있는 설정에서 확인한 endpoint·transport·auth 방식으로 `add_ennoia_mcp_server`를 사용한다. endpoint를 이름에서 추측하지 않는다. 반환된 `registration_id`를 `get_mcp_registration_status`로 확인하고 next action에 따라 이어간다.
 
+OAuth2 등록의 `auth.client_id`·`auth.client_secret`은 공급자 앱의 OAuth 인증정보이며 `static_headers`의 고정 헤더로 대체하지 않는다. 새 비밀값 입력이 필요하면 host의 공식 입력 화면을 사용하고, 화면이 없으면 Ennoia의 OAuth2 Client ID·Client Secret 입력 화면을 안내한다. `client_secret`을 채팅으로 수집하거나 Plugin 설정·소스·로그에 저장하지 않는다. 현재 schema에서 optional인 인증정보는 DCR 지원 여부가 미확인이라는 이유만으로 필수화하거나 요청 전에 거절하지 않는다. 이미 승인된 기존 등록 요청과 공급자의 실제 검증을 유지한다.
+
+등록 실패는 실제 `error.code`, `repair_hint`, `next_action`, `retryable`을 함께 읽어 원인과 다음 행동을 안내한다.
+
+- `MCP_OAUTH_CLIENT_CREDENTIALS_REQUIRED`: 응답에 명시된 공급자의 사전 등록 앱 인증정보가 필요한 상태다. Slack 앱 안내이면 위 OAuth 전용 입력 화면과 `auth.client_id`·`auth.client_secret`을 안내한다.
+- `MCP_OAUTH_CLIENT_REGISTRATION_FAILED`: 확인된 사실은 OAuth client 자동 등록 실패다. 이 코드만으로 DCR 미지원이나 인증정보 누락을 확정하지 않고 공급자의 앱 등록 설정과 응답의 복구 안내를 따른다.
+
+`retryable=false`이면 설정을 보완하기 전에 같은 실패 요청을 즉시 반복하지 않는다. `registration_id`가 없는 실패에서는 상태 조회를 시작하지 않는다. 이전 서버의 일반 `UPSTREAM_UNAVAILABLE`만으로 위 원인이나 새 오류 코드를 추정하지 않는다.
+
 기존 서버의 개인 연결은 같은 `server_id`의 `connect_mcp_server`로 처리한다. `authorization_required`는 승인 대기이며 연결 완료가 아니다. 사용자가 연결 진행·링크 안내를 요청했고 응답에 `authorization_url`이 있으면 공통 응답 규칙에 따라 승인 링크와 실제 `expires_at`을 안내한다. 만료된 URL은 다시 제공하지 않고, 만료 시각이 없으면 추측하지 않는다. OAuth 승인은 사용자 본인이 진행하며 비밀번호·refresh token을 채팅으로 수집하거나 Plugin 설정·소스·로그에 저장하지 않는다. 별도 credential 입력 화면이 필요한 공급자는 host의 공식 화면을 사용하고, 화면이 없으면 Ennoia 연결 관리 화면을 안내한다.
 
 승인 뒤 `list_mcp_connections`에서 같은 `server_id`의 `connection_status=ACTIVE`를 확인한다. `connected=true`는 연결 기록의 존재여서 EXPIRED도 포함할 수 있다. 상태가 누락·unknown이거나 결과가 서로 모순되면 미확인으로 보고한다. 완료 화면의 성공·오류 표시만으로 연결을 확정하지 않는다. ACTIVE는 개인 인증 연결 상태이며 실제 도구 실행 성공을 뜻하지 않는다. `get_mcp_registration_status`는 신규 등록에서 받은 `registration_id`에만 사용하고 개인 연결의 누락·null ID를 만들어 조회하지 않는다.
