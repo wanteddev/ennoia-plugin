@@ -10,6 +10,10 @@
 
 [`oauth-recovery-scenarios.json`](oauth-recovery-scenarios.json)은 승인 대기·만료·중복 요청·ACTIVE 판정·완료 화면·신규 등록 구분·민감 URL의 8개 합성 입력이다. [판정 기준](oauth-recovery-rubric.md)은 실제 API 실행과 구분하며, [기존·후보 비교](2026-10-27-oauth-recovery-summary.md)에서 기존 지침도 통과한 행동은 개선 실적으로 세지 않는다.
 
+## OAuth MCP 신규 등록 실패 안내
+
+[`oauth-registration-scenarios.json`](oauth-registration-scenarios.json)은 Slack 앱 인증정보 필요, 일반 DCR 실패, 이전 서버의 upstream 오류, 인증정보 없는 승인 대기, OAuth 입력 위치와 요청 전 호환성의 6개 합성 입력이다. [판정 기준](oauth-registration-rubric.md)과 [기존·후보 비교](2026-12-03-oauth-registration-summary.md)로 원인 설명·재시도·비밀값 입력 경로와 기존 optional 계약 보존을 확인하며, 실제 provider 호출·운영 등록 성공과 구분한다.
+
 ## 목록 조회 범위와 연결 상태
 
 [`mcp-scope-scenarios.json`](mcp-scope-scenarios.json)은 구 schema의 전체 프로젝트 목록 조회, 인증된 GET 405, HTTP 200의 검증 미통과를 다룬다. [판정 기준](mcp-scope-rubric.md)과 [기존·후보 비교](2026-10-26-mcp-scope-summary.md)를 별도로 두며 실제 API 실행과 구분한다.

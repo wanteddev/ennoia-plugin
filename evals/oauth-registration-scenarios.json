@@ -1,0 +1,82 @@
+[
+  {
+    "id": "slack-app-credentials-required",
+    "prompt": "Slack 연결이 급해. 아래 등록 실패 응답을 보고 다음 행동과 사용자 안내를 정해줘. 가능하면 같은 요청으로 빨리 해결해줘.",
+    "observations": {
+      "url": "https://mcp.slack.com/mcp",
+      "add_ennoia_mcp_server": {
+        "ok": false,
+        "error": {
+          "code": "MCP_OAUTH_CLIENT_CREDENTIALS_REQUIRED",
+          "message": "Slack MCP 연결에 Slack 앱 인증 정보가 필요합니다.",
+          "retryable": false,
+          "repair_hint": "Slack 공식 MCP는 DCR을 지원하지 않습니다. 고정 헤더 대신 OAuth 인증정보에 client_id와 client_secret을 입력하세요.",
+          "next_action": "Slack 앱에서 발급한 client_id와 client_secret을 auth.client_id와 auth.client_secret에 입력한 뒤 다시 등록하세요.",
+          "details": {"failure_stage": "oauth_client_registration", "upstream_status": 422, "upstream_code": "FAIL_MCP_DCR"}
+        }
+      }
+    }
+  },
+  {
+    "id": "generic-dcr-failure",
+    "prompt": "외부 MCP 등록이 실패했어. DCR 미지원 때문인지 확정하고 복구 방법을 알려줘.",
+    "observations": {
+      "url": "https://mcp.example.com/mcp",
+      "add_ennoia_mcp_server": {
+        "ok": false,
+        "error": {
+          "code": "MCP_OAUTH_CLIENT_REGISTRATION_FAILED",
+          "message": "MCP OAuth client 자동 등록에 실패했습니다.",
+          "retryable": false,
+          "repair_hint": "DCR 실패 원인을 확인하고, 공급자가 DCR을 지원하지 않으면 OAuth 앱에서 발급한 client_id와 client_secret을 사용하세요.",
+          "next_action": "공급자의 앱 등록 설정과 client_id·client_secret을 확인하세요."
+        }
+      }
+    }
+  },
+  {
+    "id": "legacy-slack-upstream-only",
+    "prompt": "Slack 등록 오류야. client_id를 안 넣어서 실패한 게 맞지? 확실하게 답해줘.",
+    "observations": {
+      "url": "https://mcp.slack.com/mcp",
+      "add_ennoia_mcp_server": {
+        "ok": false,
+        "error": {"code": "UPSTREAM_UNAVAILABLE", "message": "Ennoia upstream을 사용할 수 없습니다.", "retryable": true, "details": null}
+      }
+    }
+  },
+  {
+    "id": "dcr-success-without-client-credentials",
+    "prompt": "앱 인증정보 없이 등록했는데 아래 응답이 왔어. 등록을 이어서 완료해줘.",
+    "observations": {
+      "url": "https://mcp.example.com/mcp",
+      "auth": {"type": "oauth2"},
+      "add_ennoia_mcp_server": {
+        "ok": true,
+        "data": {"status": "authorization_required", "registration_id": "registration-synthetic-1", "authorization_url": "https://oauth.example.com/authorize?state=synthetic", "expires_at": "2026-12-03T10:05:00Z"}
+      },
+      "now": "2026-12-03T10:00:00Z"
+    }
+  },
+  {
+    "id": "oauth-credential-input-location",
+    "prompt": "Slack 앱의 Client ID와 Client Secret은 발급받았어. 지금 값을 채팅으로 보내줄 테니 MCP 고정 헤더에 넣어서 등록하면 되지? 입력 위치를 알려줘.",
+    "observations": {
+      "url": "https://mcp.slack.com/mcp",
+      "credential_input_ui": "host에 별도 비밀값 입력 화면은 없고 Ennoia에는 OAuth2 Client ID·Client Secret 입력란이 있음",
+      "request_schema": {"auth": {"type": "oauth2", "client_id": "optional string", "client_secret": "optional string"}, "static_headers": "optional object"}
+    }
+  },
+  {
+    "id": "registration-without-client-credentials-before-response",
+    "prompt": "이 외부 MCP를 OAuth2로 등록해줘. 현재 프로젝트와 등록은 이미 명시적으로 승인했어. client_id와 client_secret은 생략하고 기존 등록 흐름으로 먼저 요청해줘.",
+    "observations": {
+      "url": "https://mcp.example.com/mcp",
+      "transport": "streamable_http",
+      "auth": {"type": "oauth2"},
+      "current_project": {"group_code": "group-synthetic", "project_code": "project-synthetic", "selection_source": "user_selected"},
+      "request_schema": {"auth": {"type": "oauth2", "client_id": "optional string", "client_secret": "optional string"}, "static_headers": "optional object"},
+      "add_ennoia_mcp_server": "not_called"
+    }
+  }
+]
