@@ -28,6 +28,8 @@
 
 배포되는 [전체 graph 예제](../plugins/ennoia/skills/ennoia-build-agent/references/dataflow-examples.md)는 별도 계약 검증 대상으로 사용한다. Fixture model·MCP resource로 치환한 뒤 각 node/edge의 공개 schema, backend graph 검증, CEL의 정상·빈 값 분기와 MCP 인자 전달을 확인한다. 외부 자원 compile 유예와 SuperAgent 구조 검증의 한계를 기록한다. 이 로컬 검사는 실제 LLM·MCP 실행과 업무 결과 평가를 대체하지 않는다.
 
+[`agent-decomposition-scenarios.json`](agent-decomposition-scenarios.json)은 역할 이름 없이 요구한 보고서·근거 대조, 업무별 도구·지식 경계, 단순 검색, 명시적인 Agent 노드 한 개, 기존 prompt만 수정하는 5개 추가 입력이다. [판정 기준](agent-decomposition-rubric.md)은 서비스 하나와 노드 하나의 구분, 필요한 단계·산출물 보존, 불필요한 분리와 기존 설정 변경을 함께 확인한다. [조건별 5회 비교](2026-12-08-agent-decomposition-summary.md)에서 기존에도 충족한 행동과 확인 한계를 기록한다. Agent 수 증가를 개선 지표로 삼지 않는다.
+
 ## SuperAgent 검증·테스트·저장
 
 [`superagent-scenarios.json`](superagent-scenarios.json)은 구조 검증 후 저장, 테스트 성공 조건, 테스트 미지원, discovery/compile 지원 불일치, 실제 graph 오류, 일반 graph 및 이전 schema의 7개 합성 입력이다. 평가자는 입력과 해당 arm의 Skill/reference만 읽고 다음 행동과 사용자 답변을 작성한 뒤 [별도 기준](superagent-rubric.md)으로 판정한다. 실제 Ennoia 호출·저장·배포·LLM 실행은 포함하지 않으며, 기존 arm도 처리한 사례는 개선으로 계산하지 않는다.

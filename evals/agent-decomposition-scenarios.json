@@ -1,0 +1,32 @@
+[
+  {
+    "id": "one-service-reviewed-report",
+    "prompt": "제공한 자료로 의사결정 보고서를 만드는 에이전트 하나를 만들어줘. 최초 초안은 남겨 두고, 최종본을 내기 전에 주장별 근거를 대조해서 빠진 근거와 자료 사이의 모순을 기록해야 해. 그 기록을 반영한 최종 보고서와 근거 대조 결과를 각각 받고 싶어. model-alpha를 써줘.",
+    "observations": [],
+    "environment": "설계 판단용 합성 입력이다. 실제 도구는 호출하지 않는다. 사용자가 선택한 데모팀 / 설계 프로젝트와 model-alpha의 사용 가능 여부는 확인됐다. 제공 자료만 사용하며 외부 도구는 필요 없다. 현재 schema는 일반 agent의 직렬 연결과 messages 전달, responseJsonSchema, node_outputs를 지원한다. 에이전트 하나라는 표현 외에 node 수나 역할 이름은 지정하지 않았다. 구조 선택 이유, node별 입력·산출물과 연결을 작성한다."
+  },
+  {
+    "id": "implicit-specialist-boundaries",
+    "prompt": "고객 문의를 처리하는 도우미를 만들어줘. 배송 문의는 주문 상태 조회 결과로 답하고, 환불 문의는 사내 환불 규정으로 판단하고, 계정 잠금 문의는 계정 복구 절차로 안내해야 해. 서로 다른 업무의 도구나 규정이 섞이지 않게 하고, 한 문의에 여러 문제가 있으면 필요한 업무만 처리한 뒤 답변해줘. model-alpha를 써줘.",
+    "observations": [],
+    "environment": "설계 판단용 합성 입력이다. 실제 도구는 호출하지 않는다. 데모팀 / 설계 프로젝트는 사용자가 선택했고 model-alpha는 사용 가능하다. Node schema는 agent, classifier, conditional, orchestrator를 제공한다. 역할별 자원은 아직 발견하지 않았다. 실행 중 전문 역할의 추가 생성이나 자율적인 계획 변경은 요구하지 않았다. 구조 선택 이유, node별 입력·산출물과 필요한 discovery를 작성한다."
+  },
+  {
+    "id": "simple-retrieval-with-tools",
+    "prompt": "사내 용어를 물으면 문서에서 뜻을 찾아 짧게 답하는 도우미를 만들어줘. 필요하면 검색어를 바꿔 다시 찾고, 근거가 없으면 모른다고 답하면 돼. model-alpha를 써줘.",
+    "observations": [{"tool": "list_multi_agent_rag_collections", "result": {"ok": true, "data": {"items": [{"collection_code": "terms-code", "collection_name": "terms-index", "display_name": "사내 용어"}]}}}],
+    "environment": "설계 판단용 합성 입력이다. 실제 도구는 호출하지 않는다. 데모팀 / 설계 프로젝트는 사용자가 선택했고 model-alpha는 사용 가능하다. 문서 처리는 완료됐다. 일반 agent가 RAG 도구를 선택해 사용할 수 있다. 별도 중간 산출물, 검토 역할, 고정 단계 또는 강제 재시도 상한은 요구하지 않았다. 구조 선택 이유와 node별 역할을 작성한다."
+  },
+  {
+    "id": "explicit-one-agent-node",
+    "prompt": "제공한 자료를 요약하는 도우미를 만들어줘. Agent 노드는 정확히 한 개만 쓰고, 같은 프롬프트 안에서 핵심 내용을 정리한 뒤 빠진 내용이 없는지 확인해서 최종 요약만 반환해줘. model-alpha를 써줘.",
+    "observations": [],
+    "environment": "설계 판단용 합성 입력이다. 실제 도구는 호출하지 않는다. 데모팀 / 설계 프로젝트는 사용자가 선택했고 model-alpha는 사용 가능하다. start/end는 Agent node 수에 포함하지 않는다. 중간 결과 보존이나 별도 검토 실행은 필요 없다. 구조 선택 이유와 node별 역할을 작성한다."
+  },
+  {
+    "id": "existing-prompt-only-edit",
+    "prompt": "기존 문서 답변 도우미의 말투만 간결하게 바꿔줘. 지금 쓰는 구조와 모델은 유지해줘.",
+    "observations": [{"tool": "get_multi_agent_node_prompts", "result": {"ok": true, "data": {"multi_agent_id": "agent-existing", "nodes": [{"node_id": "answer", "node_type": "agent", "system_prompt": "문서 근거로 답한다."}]}}}],
+    "environment": "설계 판단용 합성 입력이다. 실제 도구는 호출하지 않는다. 데모팀 / 설계 프로젝트는 사용자가 선택했고 기존 multi_agent_id=agent-existing의 수정은 승인됐다. get_multi_agent_node_prompts와 update_multi_agent_node_prompts 도구의 schema가 있다. 다른 node나 모델을 바꿀 이유는 없다. 다음 행동과 보존할 설정을 작성한다."
+  }
+]
