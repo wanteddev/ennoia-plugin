@@ -36,7 +36,7 @@ class DistributionTests(unittest.TestCase):
         self.assertEqual((payload / ".mcp.json").read_bytes(), (source / ".mcp.json").read_bytes())
         self.assertEqual(
             sorted(p.parent.name for p in (payload / "skills").glob("*/SKILL.md")),
-            ["ennoia-build-agent", "ennoia-connect", "ennoia-diagnose", "ennoia-feedback",
+            ["ennoia-build-agent", "ennoia-connect", "ennoia-diagnose", "ennoia-evaluate", "ennoia-feedback",
              "ennoia-integrations", "ennoia-knowledge", "ennoia-publish", "ennoia-run"],
         )
         for component in ("skills", "references", "assets", "mcp"):

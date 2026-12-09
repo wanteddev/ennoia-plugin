@@ -2003,5 +2003,159 @@
         ]
       }
     }
+  },
+  {
+    "tool": "create_evaluation_metric",
+    "kind": "input",
+    "valid": true,
+    "value": {
+      "request": {
+        "operation_id": "abcdefab-1234-4abc-8abc-123456789abc",
+        "metric": {
+          "score_key": "resolved",
+          "display_name": "문의 해결 여부",
+          "description": "",
+          "result_schema": {
+            "type": "boolean"
+          },
+          "version": {
+            "model": "fixture-judge",
+            "prompt": "문의가 해결되었으면 참으로 판정한다.",
+            "score_description": "해결 여부",
+            "reasoning_description": ""
+          }
+        }
+      }
+    }
+  },
+  {
+    "tool": "create_evaluation_metric",
+    "kind": "input",
+    "valid": false,
+    "value": {
+      "request": {
+        "operation_id": "abcdefab-1234-4abc-8abc-123456789abc",
+        "metric": {
+          "score_key": "resolved",
+          "display_name": "문의 해결 여부",
+          "description": "",
+          "result_schema": {
+            "type": "numeric"
+          },
+          "version": {
+            "model": "fixture-judge",
+            "prompt": "문의가 해결되었으면 참으로 판정한다.",
+            "score_description": "해결 여부",
+            "reasoning_description": ""
+          }
+        }
+      }
+    }
+  },
+  {
+    "tool": "create_evaluation_connection",
+    "kind": "input",
+    "valid": true,
+    "value": {
+      "request": {
+        "operation_id": "abcdefab-1234-4abc-8abc-123456789abc",
+        "connection": {
+          "evaluator_id": "evl_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "multi_agent_id": "support",
+          "target_version_id": "9007199254740993",
+          "deploy_version": 3,
+          "target_type": "multi_agent",
+          "agent_node_id": null,
+          "enabled": true,
+          "sampling_percentage": 10,
+          "input_mapping": {
+            "input": true,
+            "output": true,
+            "context": false
+          },
+          "alert_threshold": null
+        }
+      }
+    }
+  },
+  {
+    "tool": "create_evaluation_connection",
+    "kind": "input",
+    "valid": false,
+    "value": {
+      "request": {
+        "operation_id": "abcdefab-1234-4abc-8abc-123456789abc",
+        "connection": {
+          "evaluator_id": "evl_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "multi_agent_id": "support",
+          "target_version_id": 3,
+          "deploy_version": 3,
+          "target_type": "multi_agent",
+          "agent_node_id": null,
+          "enabled": true,
+          "sampling_percentage": 10,
+          "input_mapping": {
+            "input": true,
+            "output": true,
+            "context": false
+          },
+          "alert_threshold": null
+        }
+      }
+    }
+  },
+  {
+    "tool": "update_evaluation_connection",
+    "kind": "input",
+    "valid": true,
+    "value": {
+      "request": {
+        "operation_id": "abcdefab-1234-4abc-8abc-123456789abc",
+        "connection_id": "evc_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "connection": {
+          "enabled": false,
+          "sampling_percentage": 0,
+          "input_mapping": {
+            "input": true,
+            "output": true,
+            "context": false
+          },
+          "alert_threshold": null,
+          "expected_revision": 2
+        }
+      }
+    }
+  },
+  {
+    "tool": "update_evaluation_connection",
+    "kind": "input",
+    "valid": false,
+    "value": {
+      "request": {
+        "operation_id": "abcdefab-1234-4abc-8abc-123456789abc",
+        "connection_id": "evc_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "connection": {
+          "enabled": true,
+          "sampling_percentage": 10,
+          "input_mapping": {
+            "input": true,
+            "output": true,
+            "context": false
+          },
+          "expected_revision": 2
+        }
+      }
+    }
+  },
+  {
+    "tool": "get_evaluation_target_version",
+    "kind": "input",
+    "valid": true,
+    "value": {
+      "request": {
+        "multi_agent_id": "support",
+        "target_version_id": "9007199254740993"
+      }
+    }
   }
 ]
