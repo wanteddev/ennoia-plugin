@@ -23,7 +23,7 @@ plugins/ennoia/
   .claude-plugin/plugin.json         # Claude manifest
   .mcp.json                         # 두 host의 호환 MCP 설정
   mcp/file-uploader.mjs              # Node.js local file uploader
-  skills/                           # 공유 Skill 원본 8개
+  skills/                           # 공유 Skill 원본 9개
   references/                       # 공통 응답 해석·표시 규칙
   assets/                           # 공식 아이콘·로고, 다크 모드용 로고
 plugins/ennoia-codex/                # Codex 설치용 생성 payload (root plugin.json 없음)
@@ -37,7 +37,7 @@ evals/                              # 모델 동작 검증 시나리오
 
 Claude Marketplace는 `./plugins/ennoia`, Codex Marketplace는 `./plugins/ennoia-codex`를 설치합니다. Marketplace와 Plugin 이름은 모두 `ennoia`이며 설치 식별자는 `ennoia@ennoia`입니다. MCP는 같은 `https://mcp.ennoia.so/mcp`에 원격 연결합니다. Codex는 지원되는 root Agent Plugin manifest를 우선 선택하고 해당 경로에 도구 정의 예산을 적용하므로, Codex 생성 payload에는 root `plugin.json`을 포함하지 않습니다. `.codex-plugin/plugin.json`만 추가하는 것으로는 로딩 형식이 바뀌지 않습니다.
 
-Skill 8개와 references/assets/uploader의 원본은 `plugins/ennoia` 하나입니다. 생성 복사본도 Git 배포 트리에 포함해 Marketplace 설치 직후 사용할 수 있게 합니다. 각 payload는 Plugin 밖의 파일이나 symlink를 참조하지 않으며 host cache로 복사해도 필요한 자료가 유지됩니다. 로컬 파일 업로드에는 Node.js가 필요하며 host가 패키지의 local MCP를 시작합니다. 사용자가 별도 서버를 수동 실행할 필요는 없습니다.
+Skill 9개와 references/assets/uploader의 원본은 `plugins/ennoia` 하나입니다. 생성 복사본도 Git 배포 트리에 포함해 Marketplace 설치 직후 사용할 수 있게 합니다. 각 payload는 Plugin 밖의 파일이나 symlink를 참조하지 않으며 host cache로 복사해도 필요한 자료가 유지됩니다. 로컬 파일 업로드에는 Node.js가 필요하며 host가 패키지의 local MCP를 시작합니다. 사용자가 별도 서버를 수동 실행할 필요는 없습니다.
 
 ## 변경하기
 
@@ -82,7 +82,7 @@ claude plugin validate --strict .claude-plugin/marketplace.json
 claude plugin validate --strict plugins/ennoia
 ```
 
-Claude validator의 성공은 Skill 행동이나 OAuth 성공을 증명하지 않습니다. 설치 후 실제 inventory에서 Skill 8개, Ennoia Remote MCP 1개, local file uploader MCP 1개를 확인하고, 읽기 호출로 인증과 project context를 확인합니다. Codex는 해당 버전의 plugin validator 또는 native `plugin list`/`plugin add`로 설치를 검증합니다. 서버 `tools/list`와 실제 새 채팅의 Code Mode `ALL_TOOLS`를 대조해 remote 도구 80개가 모두 노출되는지 확인합니다. 수동 MCP를 제외한 Plugin 단독 조건과 이전 버전에서 업데이트한 cache 조건을 따로 검사하고, 로컬 fixture 검증을 production OAuth·수정 성공으로 일반화하지 않습니다.
+Claude validator의 성공은 Skill 행동이나 OAuth 성공을 증명하지 않습니다. 설치 후 실제 inventory에서 Skill 9개, Ennoia Remote MCP 1개, local file uploader MCP 1개를 확인하고, 읽기 호출로 인증과 project context를 확인합니다. Codex는 해당 버전의 plugin validator 또는 native `plugin list`/`plugin add`로 설치를 검증합니다. 서버 `tools/list`와 실제 새 채팅의 Code Mode `ALL_TOOLS`를 대조해 fixture의 remote 도구가 모두 노출되는지 확인합니다. 수동 MCP를 제외한 Plugin 단독 조건과 이전 버전에서 업데이트한 cache 조건을 따로 검사하고, 로컬 fixture 검증을 production OAuth·수정 성공으로 일반화하지 않습니다.
 
 문서 본문 문구를 정규식으로 맞추는 테스트 대신 broken reference, package 밖 경로, manifest version drift, MCP credential 포함, 미확인 tool 같은 배포 실패를 검사합니다. 모델 동작은 `evals/scenarios.json`을 별도로 사용합니다.
 

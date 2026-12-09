@@ -7,7 +7,7 @@
 
 **대화로 Ennoia 에이전트를 만들고, 문서를 연결하고, 업무를 실행하세요.**
 
-Codex App · Claude App · Codex CLI · Claude Code에서 같은 플러그인을 사용합니다. 작업별 Skill 8개, Ennoia 원격 MCP, 로컬 파일 업로더 MCP를 함께 설치합니다. 로컬 파일 전송은 Node.js를 실행할 수 있는 host에서 지원하며, 업로더는 Plugin이 시작합니다.
+Codex App · Claude App · Codex CLI · Claude Code에서 같은 플러그인을 사용합니다. 작업별 Skill 9개, Ennoia 원격 MCP, 로컬 파일 업로더 MCP를 함께 설치합니다. 로컬 파일 전송은 Node.js를 실행할 수 있는 host에서 지원하며, 업로더는 Plugin이 시작합니다.
 
 [설치](#설치) · [사용 예시](#사용-예시) · [제품 피드백](#제품-피드백) · [업데이트](#업데이트) · [문제 해결](#문제-해결) · [릴리스 내역](https://github.com/wanteddev/ennoia-plugin/releases)
 
@@ -87,6 +87,7 @@ Skill 이름을 외우지 않아도 자연어로 요청할 수 있습니다.
 | 하고 싶은 일 | 이렇게 요청하세요 |
 | --- | --- |
 | 에이전트 만들기·수정 | “업무 매뉴얼을 참고해 답하는 고객응대봇을 만들고, 검증한 뒤 초안으로 저장해줘.” |
+| 온라인 평가 | “고객응대봇의 답변이 문의를 해결했는지 판정하는 메트릭을 만들고, 배포 버전 3의 전체 실행 중 10%에 연결해줘.” |
 | 저장된 초안 테스트 | “A팀 업무 자동화 프로젝트의 고객응대봇 초안으로 이 입력을 테스트하고 결과를 확인해줘.” |
 | 기존 모델 설정 수정 | “기존 에이전트의 planner 노드만 max_tokens와 reasoning effort를 바꾸고 초안 저장값을 확인해줘.” |
 | 문서·RAG 연결 | “이 문서를 Ennoia 지식 컬렉션에 등록하고 검색 가능한 상태인지 확인해줘.” |
@@ -117,6 +118,7 @@ Codex에서는 `$스킬이름`, Claude Code에서는 `/ennoia:스킬이름`을 �
 | `ennoia-knowledge` | 문서 등록·검색 준비·RAG 연결 |
 | `ennoia-run` | App·SuperApp 업무 실행·대화 이어가기 |
 | `ennoia-diagnose` | 실행 실패·Trace·사용량·비용 진단 |
+| `ennoia-evaluate` | 평가 메트릭 생성·수정과 배포 버전·노드별 온라인 평가 연결 |
 | `ennoia-publish` | 배포·App 관리 |
 | `ennoia-integrations` | 외부 MCP 등록·연결 관리 |
 | `ennoia-feedback` | 사용자가 명시적으로 제출을 요청한 제품 피드백 접수 |

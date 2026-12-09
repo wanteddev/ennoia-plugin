@@ -1,6 +1,6 @@
 {
   "source_repository": "wanteddev/ennoia-mcp-server",
-  "source_revision": "fd21e5948bf7398cf8b8137fd0d7c1a3dc217a61",
+  "source_revision": "adda3994ae633e61a06e290c89ea56230738b920",
   "tools": [
     {
       "name": "start_ennoia_conversation",
@@ -9425,6 +9425,3053 @@
           "ok"
         ],
         "title": "ResultEnvelope[NodeModelSettingsSaveResult]",
+        "type": "object"
+      }
+    },
+    {
+      "name": "create_evaluation_connection",
+      "inputSchema": {
+        "$defs": {
+          "BooleanThreshold": {
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "boolean",
+                "title": "Type",
+                "type": "string"
+              },
+              "value": {
+                "title": "Value",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "type",
+              "value"
+            ],
+            "title": "BooleanThreshold",
+            "type": "object"
+          },
+          "CategoricalThreshold": {
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "categorical",
+                "title": "Type",
+                "type": "string"
+              },
+              "values": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Values",
+                "type": "array"
+              }
+            },
+            "required": [
+              "type",
+              "values"
+            ],
+            "title": "CategoricalThreshold",
+            "type": "object"
+          },
+          "ConnectionCreateRequest": {
+            "additionalProperties": false,
+            "properties": {
+              "project_scope": {
+                "$ref": "#/$defs/SingleProjectSelector"
+              },
+              "operation_id": {
+                "format": "uuid4",
+                "title": "Operation Id",
+                "type": "string"
+              },
+              "connection": {
+                "$ref": "#/$defs/NewConnection"
+              }
+            },
+            "required": [
+              "operation_id",
+              "connection"
+            ],
+            "title": "ConnectionCreateRequest",
+            "type": "object"
+          },
+          "InputMapping": {
+            "additionalProperties": false,
+            "properties": {
+              "input": {
+                "title": "Input",
+                "type": "boolean"
+              },
+              "output": {
+                "title": "Output",
+                "type": "boolean"
+              },
+              "context": {
+                "title": "Context",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "input",
+              "output",
+              "context"
+            ],
+            "title": "InputMapping",
+            "type": "object"
+          },
+          "NewConnection": {
+            "additionalProperties": false,
+            "properties": {
+              "enabled": {
+                "title": "Enabled",
+                "type": "boolean"
+              },
+              "sampling_percentage": {
+                "maximum": 100,
+                "minimum": 0,
+                "title": "Sampling Percentage",
+                "type": "integer"
+              },
+              "input_mapping": {
+                "$ref": "#/$defs/InputMapping"
+              },
+              "alert_threshold": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/NumericThreshold"
+                  },
+                  {
+                    "$ref": "#/$defs/BooleanThreshold"
+                  },
+                  {
+                    "$ref": "#/$defs/CategoricalThreshold"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Alert Threshold"
+              },
+              "evaluator_id": {
+                "pattern": "^evl_[0-9a-f]{64}$",
+                "title": "Evaluator Id",
+                "type": "string"
+              },
+              "multi_agent_id": {
+                "title": "Multi Agent Id",
+                "type": "string"
+              },
+              "target_version_id": {
+                "pattern": "^[1-9][0-9]*$",
+                "title": "Target Version Id",
+                "type": "string"
+              },
+              "deploy_version": {
+                "title": "Deploy Version",
+                "type": "integer"
+              },
+              "target_type": {
+                "enum": [
+                  "multi_agent",
+                  "agent_node"
+                ],
+                "title": "Target Type",
+                "type": "string"
+              },
+              "agent_node_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Agent Node Id"
+              }
+            },
+            "required": [
+              "enabled",
+              "sampling_percentage",
+              "input_mapping",
+              "evaluator_id",
+              "multi_agent_id",
+              "target_version_id",
+              "deploy_version",
+              "target_type"
+            ],
+            "title": "NewConnection",
+            "type": "object"
+          },
+          "NumericThreshold": {
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "numeric",
+                "title": "Type",
+                "type": "string"
+              },
+              "operator": {
+                "enum": [
+                  "lte",
+                  "gte"
+                ],
+                "title": "Operator",
+                "type": "string"
+              },
+              "value": {
+                "title": "Value",
+                "type": "number"
+              }
+            },
+            "required": [
+              "type",
+              "operator",
+              "value"
+            ],
+            "title": "NumericThreshold",
+            "type": "object"
+          },
+          "SingleProjectSelector": {
+            "additionalProperties": false,
+            "description": "단일 project만 지원하는 조회 API의 공개 input schema.",
+            "properties": {
+              "scope": {
+                "default": "current",
+                "enum": [
+                  "current",
+                  "specified"
+                ],
+                "title": "Scope",
+                "type": "string"
+              },
+              "group_code": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Group Code"
+              },
+              "project_code": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Project Code"
+              }
+            },
+            "title": "SingleProjectSelector",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "request": {
+            "$ref": "#/$defs/ConnectionCreateRequest"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "title": "create_evaluation_connectionArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "$defs": {
+          "BooleanResult": {
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "boolean",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "title": "BooleanResult",
+            "type": "object"
+          },
+          "BooleanThreshold": {
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "boolean",
+                "title": "Type",
+                "type": "string"
+              },
+              "value": {
+                "title": "Value",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "type",
+              "value"
+            ],
+            "title": "BooleanThreshold",
+            "type": "object"
+          },
+          "CategoricalResult": {
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "categorical",
+                "title": "Type",
+                "type": "string"
+              },
+              "categories": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Categories",
+                "type": "array"
+              }
+            },
+            "required": [
+              "type",
+              "categories"
+            ],
+            "title": "CategoricalResult",
+            "type": "object"
+          },
+          "CategoricalThreshold": {
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "categorical",
+                "title": "Type",
+                "type": "string"
+              },
+              "values": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Values",
+                "type": "array"
+              }
+            },
+            "required": [
+              "type",
+              "values"
+            ],
+            "title": "CategoricalThreshold",
+            "type": "object"
+          },
+          "ErrorDetail": {
+            "additionalProperties": false,
+            "description": "외부에 노출할 수 있는 allowlist error detail.",
+            "properties": {
+              "code": {
+                "title": "Code",
+                "type": "string"
+              },
+              "message": {
+                "title": "Message",
+                "type": "string"
+              },
+              "path": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Path"
+              },
+              "node_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Node Id"
+              },
+              "repair_hint": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Repair Hint"
+              },
+              "next_action": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Next Action"
+              },
+              "retryable": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Retryable"
+              },
+              "details": {
+                "anyOf": [
+                  {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "integer"
+                        }
+                      ]
+                    },
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Details"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "title": "ErrorDetail",
+            "type": "object"
+          },
+          "EvaluationConnection": {
+            "additionalProperties": false,
+            "properties": {
+              "enabled": {
+                "title": "Enabled",
+                "type": "boolean"
+              },
+              "sampling_percentage": {
+                "maximum": 100,
+                "minimum": 0,
+                "title": "Sampling Percentage",
+                "type": "integer"
+              },
+              "input_mapping": {
+                "$ref": "#/$defs/InputMapping"
+              },
+              "alert_threshold": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/NumericThreshold"
+                  },
+                  {
+                    "$ref": "#/$defs/BooleanThreshold"
+                  },
+                  {
+                    "$ref": "#/$defs/CategoricalThreshold"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Alert Threshold"
+              },
+              "id": {
+                "pattern": "^evc_[0-9a-f]{64}$",
+                "title": "Id",
+                "type": "string"
+              },
+              "multi_agent_id": {
+                "title": "Multi Agent Id",
+                "type": "string"
+              },
+              "target_version_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Target Version Id"
+              },
+              "deploy_version": {
+                "title": "Deploy Version",
+                "type": "integer"
+              },
+              "target_type": {
+                "enum": [
+                  "multi_agent",
+                  "agent_node"
+                ],
+                "title": "Target Type",
+                "type": "string"
+              },
+              "agent_node_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Agent Node Id"
+              },
+              "target_deleted": {
+                "title": "Target Deleted",
+                "type": "boolean"
+              },
+              "target_identity_unresolved": {
+                "title": "Target Identity Unresolved",
+                "type": "boolean"
+              },
+              "evaluator_id": {
+                "pattern": "^evl_[0-9a-f]{64}$",
+                "title": "Evaluator Id",
+                "type": "string"
+              },
+              "group_code": {
+                "title": "Group Code",
+                "type": "string"
+              },
+              "project_code": {
+                "title": "Project Code",
+                "type": "string"
+              },
+              "revision": {
+                "title": "Revision",
+                "type": "integer"
+              },
+              "result_schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/NumericResult"
+                  },
+                  {
+                    "$ref": "#/$defs/BooleanResult"
+                  },
+                  {
+                    "$ref": "#/$defs/CategoricalResult"
+                  }
+                ],
+                "title": "Result Schema"
+              },
+              "evaluator_archived": {
+                "title": "Evaluator Archived",
+                "type": "boolean"
+              },
+              "created_at": {
+                "title": "Created At",
+                "type": "integer"
+              },
+              "updated_at": {
+                "title": "Updated At",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "enabled",
+              "sampling_percentage",
+              "input_mapping",
+              "alert_threshold",
+              "id",
+              "multi_agent_id",
+              "target_version_id",
+              "deploy_version",
+              "target_type",
+              "agent_node_id",
+              "target_deleted",
+              "target_identity_unresolved",
+              "evaluator_id",
+              "group_code",
+              "project_code",
+              "revision",
+              "result_schema",
+              "evaluator_archived",
+              "created_at",
+              "updated_at"
+            ],
+            "title": "EvaluationConnection",
+            "type": "object"
+          },
+          "InputMapping": {
+            "additionalProperties": false,
+            "properties": {
+              "input": {
+                "title": "Input",
+                "type": "boolean"
+              },
+              "output": {
+                "title": "Output",
+                "type": "boolean"
+              },
+              "context": {
+                "title": "Context",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "input",
+              "output",
+              "context"
+            ],
+            "title": "InputMapping",
+            "type": "object"
+          },
+          "NumericResult": {
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "numeric",
+                "title": "Type",
+                "type": "string"
+              },
+              "minimum": {
+                "title": "Minimum",
+                "type": "number"
+              },
+              "maximum": {
+                "title": "Maximum",
+                "type": "number"
+              }
+            },
+            "required": [
+              "type",
+              "minimum",
+              "maximum"
+            ],
+            "title": "NumericResult",
+            "type": "object"
+          },
+          "NumericThreshold": {
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "numeric",
+                "title": "Type",
+                "type": "string"
+              },
+              "operator": {
+                "enum": [
+                  "lte",
+                  "gte"
+                ],
+                "title": "Operator",
+                "type": "string"
+              },
+              "value": {
+                "title": "Value",
+                "type": "number"
+              }
+            },
+            "required": [
+              "type",
+              "operator",
+              "value"
+            ],
+            "title": "NumericThreshold",
+            "type": "object"
+          },
+          "ProjectContextTarget": {
+            "additionalProperties": false,
+            "properties": {
+              "group_code": {
+                "title": "Group Code",
+                "type": "string"
+              },
+              "group_name": {
+                "title": "Group Name",
+                "type": "string"
+              },
+              "project_code": {
+                "title": "Project Code",
+                "type": "string"
+              },
+              "project_name": {
+                "title": "Project Name",
+                "type": "string"
+              }
+            },
+            "required": [
+              "group_code",
+              "group_name",
+              "project_code",
+              "project_name"
+            ],
+            "title": "ProjectContextTarget",
+            "type": "object"
+          },
+          "ProjectExecutionContext": {
+            "additionalProperties": false,
+            "properties": {
+              "scope": {
+                "enum": [
+                  "current",
+                  "specified",
+                  "all"
+                ],
+                "title": "Scope",
+                "type": "string"
+              },
+              "selection_source": {
+                "enum": [
+                  "auto_selected",
+                  "user_selected",
+                  "specified",
+                  "all"
+                ],
+                "title": "Selection Source",
+                "type": "string"
+              },
+              "projects": {
+                "items": {
+                  "$ref": "#/$defs/ProjectContextTarget"
+                },
+                "title": "Projects",
+                "type": "array"
+              },
+              "requires_confirmation": {
+                "title": "Requires Confirmation",
+                "type": "boolean"
+              },
+              "notice": {
+                "title": "Notice",
+                "type": "string"
+              }
+            },
+            "required": [
+              "scope",
+              "selection_source",
+              "projects",
+              "requires_confirmation",
+              "notice"
+            ],
+            "title": "ProjectExecutionContext",
+            "type": "object"
+          },
+          "ProjectSelectionContext": {
+            "additionalProperties": false,
+            "description": "실제 실행 대상과 구분되는 요청 시점의 저장된 선택.",
+            "properties": {
+              "status": {
+                "enum": [
+                  "selected",
+                  "not_selected",
+                  "unavailable"
+                ],
+                "title": "Status",
+                "type": "string"
+              },
+              "project": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/SelectedProject"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              }
+            },
+            "required": [
+              "status"
+            ],
+            "title": "ProjectSelectionContext",
+            "type": "object"
+          },
+          "SelectedProject": {
+            "additionalProperties": false,
+            "properties": {
+              "group_code": {
+                "title": "Group Code",
+                "type": "string"
+              },
+              "group_name": {
+                "title": "Group Name",
+                "type": "string"
+              },
+              "project_code": {
+                "title": "Project Code",
+                "type": "string"
+              },
+              "project_name": {
+                "title": "Project Name",
+                "type": "string"
+              },
+              "selection_source": {
+                "enum": [
+                  "auto_selected",
+                  "user_selected"
+                ],
+                "title": "Selection Source",
+                "type": "string"
+              }
+            },
+            "required": [
+              "group_code",
+              "group_name",
+              "project_code",
+              "project_name",
+              "selection_source"
+            ],
+            "title": "SelectedProject",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/EvaluationConnection"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ErrorDetail"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "project_context": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ProjectExecutionContext"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "selection_context": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ProjectSelectionContext"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "title": "ResultEnvelope[EvaluationConnection]",
+        "type": "object"
+      }
+    },
+    {
+      "name": "create_evaluation_metric",
+      "inputSchema": {
+        "$defs": {
+          "BooleanResult": {
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "boolean",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "title": "BooleanResult",
+            "type": "object"
+          },
+          "CategoricalResult": {
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "categorical",
+                "title": "Type",
+                "type": "string"
+              },
+              "categories": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Categories",
+                "type": "array"
+              }
+            },
+            "required": [
+              "type",
+              "categories"
+            ],
+            "title": "CategoricalResult",
+            "type": "object"
+          },
+          "JudgeSettings": {
+            "additionalProperties": false,
+            "properties": {
+              "model": {
+                "title": "Model",
+                "type": "string"
+              },
+              "prompt": {
+                "title": "Prompt",
+                "type": "string"
+              },
+              "score_description": {
+                "title": "Score Description",
+                "type": "string"
+              },
+              "reasoning_description": {
+                "title": "Reasoning Description",
+                "type": "string"
+              }
+            },
+            "required": [
+              "model",
+              "prompt",
+              "score_description",
+              "reasoning_description"
+            ],
+            "title": "JudgeSettings",
+            "type": "object"
+          },
+          "MetricCreateRequest": {
+            "additionalProperties": false,
+            "properties": {
+              "project_scope": {
+                "$ref": "#/$defs/SingleProjectSelector"
+              },
+              "operation_id": {
+                "format": "uuid4",
+                "title": "Operation Id",
+                "type": "string"
+              },
+              "metric": {
+                "$ref": "#/$defs/NewMetric"
+              }
+            },
+            "required": [
+              "operation_id",
+              "metric"
+            ],
+            "title": "MetricCreateRequest",
+            "type": "object"
+          },
+          "NewMetric": {
+            "additionalProperties": false,
+            "properties": {
+              "display_name": {
+                "title": "Display Name",
+                "type": "string"
+              },
+              "description": {
+                "title": "Description",
+                "type": "string"
+              },
+              "version": {
+                "$ref": "#/$defs/JudgeSettings"
+              },
+              "score_key": {
+                "title": "Score Key",
+                "type": "string"
+              },
+              "result_schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/NumericResult"
+                  },
+                  {
+                    "$ref": "#/$defs/BooleanResult"
+                  },
+                  {
+                    "$ref": "#/$defs/CategoricalResult"
+                  }
+                ],
+                "title": "Result Schema"
+              }
+            },
+            "required": [
+              "display_name",
+              "description",
+              "version",
+              "score_key",
+              "result_schema"
+            ],
+            "title": "NewMetric",
+            "type": "object"
+          },
+          "NumericResult": {
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "numeric",
+                "title": "Type",
+                "type": "string"
+              },
+              "minimum": {
+                "title": "Minimum",
+                "type": "number"
+              },
+              "maximum": {
+                "title": "Maximum",
+                "type": "number"
+              }
+            },
+            "required": [
+              "type",
+              "minimum",
+              "maximum"
+            ],
+            "title": "NumericResult",
+            "type": "object"
+          },
+          "SingleProjectSelector": {
+            "additionalProperties": false,
+            "description": "단일 project만 지원하는 조회 API의 공개 input schema.",
+            "properties": {
+              "scope": {
+                "default": "current",
+                "enum": [
+                  "current",
+                  "specified"
+                ],
+                "title": "Scope",
+                "type": "string"
+              },
+              "group_code": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Group Code"
+              },
+              "project_code": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Project Code"
+              }
+            },
+            "title": "SingleProjectSelector",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "request": {
+            "$ref": "#/$defs/MetricCreateRequest"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "title": "create_evaluation_metricArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "$defs": {
+          "BooleanResult": {
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "boolean",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "title": "BooleanResult",
+            "type": "object"
+          },
+          "CategoricalResult": {
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "categorical",
+                "title": "Type",
+                "type": "string"
+              },
+              "categories": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Categories",
+                "type": "array"
+              }
+            },
+            "required": [
+              "type",
+              "categories"
+            ],
+            "title": "CategoricalResult",
+            "type": "object"
+          },
+          "ConnectionSummary": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "pattern": "^evc_[0-9a-f]{64}$",
+                "title": "Id",
+                "type": "string"
+              },
+              "multi_agent_id": {
+                "title": "Multi Agent Id",
+                "type": "string"
+              },
+              "target_version_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Target Version Id"
+              },
+              "deploy_version": {
+                "title": "Deploy Version",
+                "type": "integer"
+              },
+              "target_type": {
+                "enum": [
+                  "multi_agent",
+                  "agent_node"
+                ],
+                "title": "Target Type",
+                "type": "string"
+              },
+              "agent_node_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Agent Node Id"
+              },
+              "enabled": {
+                "title": "Enabled",
+                "type": "boolean"
+              },
+              "target_deleted": {
+                "title": "Target Deleted",
+                "type": "boolean"
+              },
+              "target_identity_unresolved": {
+                "title": "Target Identity Unresolved",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "multi_agent_id",
+              "target_version_id",
+              "deploy_version",
+              "target_type",
+              "agent_node_id",
+              "enabled",
+              "target_deleted",
+              "target_identity_unresolved"
+            ],
+            "title": "ConnectionSummary",
+            "type": "object"
+          },
+          "ErrorDetail": {
+            "additionalProperties": false,
+            "description": "외부에 노출할 수 있는 allowlist error detail.",
+            "properties": {
+              "code": {
+                "title": "Code",
+                "type": "string"
+              },
+              "message": {
+                "title": "Message",
+                "type": "string"
+              },
+              "path": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Path"
+              },
+              "node_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Node Id"
+              },
+              "repair_hint": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Repair Hint"
+              },
+              "next_action": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Next Action"
+              },
+              "retryable": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Retryable"
+              },
+              "details": {
+                "anyOf": [
+                  {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "integer"
+                        }
+                      ]
+                    },
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Details"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "title": "ErrorDetail",
+            "type": "object"
+          },
+          "EvaluationMetricDetail": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "pattern": "^evl_[0-9a-f]{64}$",
+                "title": "Id",
+                "type": "string"
+              },
+              "group_code": {
+                "title": "Group Code",
+                "type": "string"
+              },
+              "project_code": {
+                "title": "Project Code",
+                "type": "string"
+              },
+              "score_key": {
+                "title": "Score Key",
+                "type": "string"
+              },
+              "display_name": {
+                "title": "Display Name",
+                "type": "string"
+              },
+              "description": {
+                "title": "Description",
+                "type": "string"
+              },
+              "result_schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/NumericResult"
+                  },
+                  {
+                    "$ref": "#/$defs/BooleanResult"
+                  },
+                  {
+                    "$ref": "#/$defs/CategoricalResult"
+                  }
+                ],
+                "title": "Result Schema"
+              },
+              "active_version": {
+                "title": "Active Version",
+                "type": "integer"
+              },
+              "state": {
+                "title": "State",
+                "type": "string"
+              },
+              "revision": {
+                "title": "Revision",
+                "type": "integer"
+              },
+              "created_at": {
+                "title": "Created At",
+                "type": "integer"
+              },
+              "updated_at": {
+                "title": "Updated At",
+                "type": "integer"
+              },
+              "versions": {
+                "items": {
+                  "$ref": "#/$defs/JudgeVersion"
+                },
+                "title": "Versions",
+                "type": "array"
+              },
+              "connections": {
+                "items": {
+                  "$ref": "#/$defs/ConnectionSummary"
+                },
+                "title": "Connections",
+                "type": "array"
+              },
+              "active_connection_count": {
+                "title": "Active Connection Count",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "group_code",
+              "project_code",
+              "score_key",
+              "display_name",
+              "description",
+              "result_schema",
+              "active_version",
+              "state",
+              "revision",
+              "created_at",
+              "updated_at",
+              "versions",
+              "connections",
+              "active_connection_count"
+            ],
+            "title": "EvaluationMetricDetail",
+            "type": "object"
+          },
+          "JudgeVersion": {
+            "additionalProperties": false,
+            "properties": {
+              "model": {
+                "title": "Model",
+                "type": "string"
+              },
+              "prompt": {
+                "title": "Prompt",
+                "type": "string"
+              },
+              "score_description": {
+                "title": "Score Description",
+                "type": "string"
+              },
+              "reasoning_description": {
+                "title": "Reasoning Description",
+                "type": "string"
+              },
+              "version": {
+                "title": "Version",
+                "type": "integer"
+              },
+              "created_at": {
+                "title": "Created At",
+                "type": "integer"
+              },
+              "created_by": {
+                "title": "Created By",
+                "type": "string"
+              }
+            },
+            "required": [
+              "model",
+              "prompt",
+              "score_description",
+              "reasoning_description",
+              "version",
+              "created_at",
+              "created_by"
+            ],
+            "title": "JudgeVersion",
+            "type": "object"
+          },
+          "NumericResult": {
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "numeric",
+                "title": "Type",
+                "type": "string"
+              },
+              "minimum": {
+                "title": "Minimum",
+                "type": "number"
+              },
+              "maximum": {
+                "title": "Maximum",
+                "type": "number"
+              }
+            },
+            "required": [
+              "type",
+              "minimum",
+              "maximum"
+            ],
+            "title": "NumericResult",
+            "type": "object"
+          },
+          "ProjectContextTarget": {
+            "additionalProperties": false,
+            "properties": {
+              "group_code": {
+                "title": "Group Code",
+                "type": "string"
+              },
+              "group_name": {
+                "title": "Group Name",
+                "type": "string"
+              },
+              "project_code": {
+                "title": "Project Code",
+                "type": "string"
+              },
+              "project_name": {
+                "title": "Project Name",
+                "type": "string"
+              }
+            },
+            "required": [
+              "group_code",
+              "group_name",
+              "project_code",
+              "project_name"
+            ],
+            "title": "ProjectContextTarget",
+            "type": "object"
+          },
+          "ProjectExecutionContext": {
+            "additionalProperties": false,
+            "properties": {
+              "scope": {
+                "enum": [
+                  "current",
+                  "specified",
+                  "all"
+                ],
+                "title": "Scope",
+                "type": "string"
+              },
+              "selection_source": {
+                "enum": [
+                  "auto_selected",
+                  "user_selected",
+                  "specified",
+                  "all"
+                ],
+                "title": "Selection Source",
+                "type": "string"
+              },
+              "projects": {
+                "items": {
+                  "$ref": "#/$defs/ProjectContextTarget"
+                },
+                "title": "Projects",
+                "type": "array"
+              },
+              "requires_confirmation": {
+                "title": "Requires Confirmation",
+                "type": "boolean"
+              },
+              "notice": {
+                "title": "Notice",
+                "type": "string"
+              }
+            },
+            "required": [
+              "scope",
+              "selection_source",
+              "projects",
+              "requires_confirmation",
+              "notice"
+            ],
+            "title": "ProjectExecutionContext",
+            "type": "object"
+          },
+          "ProjectSelectionContext": {
+            "additionalProperties": false,
+            "description": "실제 실행 대상과 구분되는 요청 시점의 저장된 선택.",
+            "properties": {
+              "status": {
+                "enum": [
+                  "selected",
+                  "not_selected",
+                  "unavailable"
+                ],
+                "title": "Status",
+                "type": "string"
+              },
+              "project": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/SelectedProject"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              }
+            },
+            "required": [
+              "status"
+            ],
+            "title": "ProjectSelectionContext",
+            "type": "object"
+          },
+          "SelectedProject": {
+            "additionalProperties": false,
+            "properties": {
+              "group_code": {
+                "title": "Group Code",
+                "type": "string"
+              },
+              "group_name": {
+                "title": "Group Name",
+                "type": "string"
+              },
+              "project_code": {
+                "title": "Project Code",
+                "type": "string"
+              },
+              "project_name": {
+                "title": "Project Name",
+                "type": "string"
+              },
+              "selection_source": {
+                "enum": [
+                  "auto_selected",
+                  "user_selected"
+                ],
+                "title": "Selection Source",
+                "type": "string"
+              }
+            },
+            "required": [
+              "group_code",
+              "group_name",
+              "project_code",
+              "project_name",
+              "selection_source"
+            ],
+            "title": "SelectedProject",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/EvaluationMetricDetail"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ErrorDetail"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "project_context": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ProjectExecutionContext"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "selection_context": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ProjectSelectionContext"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "title": "ResultEnvelope[EvaluationMetricDetail]",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_evaluation_target_version",
+      "inputSchema": {
+        "$defs": {
+          "SingleProjectSelector": {
+            "additionalProperties": false,
+            "description": "단일 project만 지원하는 조회 API의 공개 input schema.",
+            "properties": {
+              "scope": {
+                "default": "current",
+                "enum": [
+                  "current",
+                  "specified"
+                ],
+                "title": "Scope",
+                "type": "string"
+              },
+              "group_code": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Group Code"
+              },
+              "project_code": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Project Code"
+              }
+            },
+            "title": "SingleProjectSelector",
+            "type": "object"
+          },
+          "TargetVersionGetRequest": {
+            "additionalProperties": false,
+            "properties": {
+              "project_scope": {
+                "$ref": "#/$defs/SingleProjectSelector"
+              },
+              "multi_agent_id": {
+                "title": "Multi Agent Id",
+                "type": "string"
+              },
+              "target_version_id": {
+                "pattern": "^[1-9][0-9]*$",
+                "title": "Target Version Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "multi_agent_id",
+              "target_version_id"
+            ],
+            "title": "TargetVersionGetRequest",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "request": {
+            "$ref": "#/$defs/TargetVersionGetRequest"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "title": "get_evaluation_target_versionArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "$defs": {
+          "ErrorDetail": {
+            "additionalProperties": false,
+            "description": "외부에 노출할 수 있는 allowlist error detail.",
+            "properties": {
+              "code": {
+                "title": "Code",
+                "type": "string"
+              },
+              "message": {
+                "title": "Message",
+                "type": "string"
+              },
+              "path": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Path"
+              },
+              "node_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Node Id"
+              },
+              "repair_hint": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Repair Hint"
+              },
+              "next_action": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Next Action"
+              },
+              "retryable": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Retryable"
+              },
+              "details": {
+                "anyOf": [
+                  {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "integer"
+                        }
+                      ]
+                    },
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Details"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "title": "ErrorDetail",
+            "type": "object"
+          },
+          "EvaluationNode": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "title": "Id",
+                "type": "string"
+              },
+              "display_name": {
+                "title": "Display Name",
+                "type": "string"
+              },
+              "type": {
+                "title": "Type",
+                "type": "string"
+              },
+              "role": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Role"
+              }
+            },
+            "required": [
+              "id",
+              "display_name",
+              "type",
+              "role"
+            ],
+            "title": "EvaluationNode",
+            "type": "object"
+          },
+          "EvaluationTargetDetail": {
+            "additionalProperties": false,
+            "properties": {
+              "target_version_id": {
+                "pattern": "^[1-9][0-9]*$",
+                "title": "Target Version Id",
+                "type": "string"
+              },
+              "deploy_version": {
+                "title": "Deploy Version",
+                "type": "integer"
+              },
+              "stage": {
+                "title": "Stage",
+                "type": "string"
+              },
+              "status": {
+                "title": "Status",
+                "type": "string"
+              },
+              "deployed_at": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Deployed At"
+              },
+              "multi_agent_id": {
+                "title": "Multi Agent Id",
+                "type": "string"
+              },
+              "display_name": {
+                "title": "Display Name",
+                "type": "string"
+              },
+              "kind": {
+                "title": "Kind",
+                "type": "string"
+              },
+              "connection_count": {
+                "title": "Connection Count",
+                "type": "integer"
+              },
+              "nodes": {
+                "items": {
+                  "$ref": "#/$defs/EvaluationNode"
+                },
+                "title": "Nodes",
+                "type": "array"
+              }
+            },
+            "required": [
+              "target_version_id",
+              "deploy_version",
+              "stage",
+              "status",
+              "deployed_at",
+              "multi_agent_id",
+              "display_name",
+              "kind",
+              "connection_count",
+              "nodes"
+            ],
+            "title": "EvaluationTargetDetail",
+            "type": "object"
+          },
+          "ProjectContextTarget": {
+            "additionalProperties": false,
+            "properties": {
+              "group_code": {
+                "title": "Group Code",
+                "type": "string"
+              },
+              "group_name": {
+                "title": "Group Name",
+                "type": "string"
+              },
+              "project_code": {
+                "title": "Project Code",
+                "type": "string"
+              },
+              "project_name": {
+                "title": "Project Name",
+                "type": "string"
+              }
+            },
+            "required": [
+              "group_code",
+              "group_name",
+              "project_code",
+              "project_name"
+            ],
+            "title": "ProjectContextTarget",
+            "type": "object"
+          },
+          "ProjectExecutionContext": {
+            "additionalProperties": false,
+            "properties": {
+              "scope": {
+                "enum": [
+                  "current",
+                  "specified",
+                  "all"
+                ],
+                "title": "Scope",
+                "type": "string"
+              },
+              "selection_source": {
+                "enum": [
+                  "auto_selected",
+                  "user_selected",
+                  "specified",
+                  "all"
+                ],
+                "title": "Selection Source",
+                "type": "string"
+              },
+              "projects": {
+                "items": {
+                  "$ref": "#/$defs/ProjectContextTarget"
+                },
+                "title": "Projects",
+                "type": "array"
+              },
+              "requires_confirmation": {
+                "title": "Requires Confirmation",
+                "type": "boolean"
+              },
+              "notice": {
+                "title": "Notice",
+                "type": "string"
+              }
+            },
+            "required": [
+              "scope",
+              "selection_source",
+              "projects",
+              "requires_confirmation",
+              "notice"
+            ],
+            "title": "ProjectExecutionContext",
+            "type": "object"
+          },
+          "ProjectSelectionContext": {
+            "additionalProperties": false,
+            "description": "실제 실행 대상과 구분되는 요청 시점의 저장된 선택.",
+            "properties": {
+              "status": {
+                "enum": [
+                  "selected",
+                  "not_selected",
+                  "unavailable"
+                ],
+                "title": "Status",
+                "type": "string"
+              },
+              "project": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/SelectedProject"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              }
+            },
+            "required": [
+              "status"
+            ],
+            "title": "ProjectSelectionContext",
+            "type": "object"
+          },
+          "SelectedProject": {
+            "additionalProperties": false,
+            "properties": {
+              "group_code": {
+                "title": "Group Code",
+                "type": "string"
+              },
+              "group_name": {
+                "title": "Group Name",
+                "type": "string"
+              },
+              "project_code": {
+                "title": "Project Code",
+                "type": "string"
+              },
+              "project_name": {
+                "title": "Project Name",
+                "type": "string"
+              },
+              "selection_source": {
+                "enum": [
+                  "auto_selected",
+                  "user_selected"
+                ],
+                "title": "Selection Source",
+                "type": "string"
+              }
+            },
+            "required": [
+              "group_code",
+              "group_name",
+              "project_code",
+              "project_name",
+              "selection_source"
+            ],
+            "title": "SelectedProject",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/EvaluationTargetDetail"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ErrorDetail"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "project_context": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ProjectExecutionContext"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "selection_context": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ProjectSelectionContext"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "title": "ResultEnvelope[EvaluationTargetDetail]",
+        "type": "object"
+      }
+    },
+    {
+      "name": "update_evaluation_connection",
+      "inputSchema": {
+        "$defs": {
+          "BooleanThreshold": {
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "boolean",
+                "title": "Type",
+                "type": "string"
+              },
+              "value": {
+                "title": "Value",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "type",
+              "value"
+            ],
+            "title": "BooleanThreshold",
+            "type": "object"
+          },
+          "CategoricalThreshold": {
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "categorical",
+                "title": "Type",
+                "type": "string"
+              },
+              "values": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Values",
+                "type": "array"
+              }
+            },
+            "required": [
+              "type",
+              "values"
+            ],
+            "title": "CategoricalThreshold",
+            "type": "object"
+          },
+          "ConnectionEdit": {
+            "additionalProperties": false,
+            "properties": {
+              "enabled": {
+                "title": "Enabled",
+                "type": "boolean"
+              },
+              "sampling_percentage": {
+                "maximum": 100,
+                "minimum": 0,
+                "title": "Sampling Percentage",
+                "type": "integer"
+              },
+              "input_mapping": {
+                "$ref": "#/$defs/InputMapping"
+              },
+              "alert_threshold": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/NumericThreshold"
+                  },
+                  {
+                    "$ref": "#/$defs/BooleanThreshold"
+                  },
+                  {
+                    "$ref": "#/$defs/CategoricalThreshold"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Alert Threshold"
+              },
+              "expected_revision": {
+                "title": "Expected Revision",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "enabled",
+              "sampling_percentage",
+              "input_mapping",
+              "alert_threshold",
+              "expected_revision"
+            ],
+            "title": "ConnectionEdit",
+            "type": "object"
+          },
+          "ConnectionUpdateRequest": {
+            "additionalProperties": false,
+            "properties": {
+              "project_scope": {
+                "$ref": "#/$defs/SingleProjectSelector"
+              },
+              "operation_id": {
+                "format": "uuid4",
+                "title": "Operation Id",
+                "type": "string"
+              },
+              "connection_id": {
+                "pattern": "^evc_[0-9a-f]{64}$",
+                "title": "Connection Id",
+                "type": "string"
+              },
+              "connection": {
+                "$ref": "#/$defs/ConnectionEdit"
+              }
+            },
+            "required": [
+              "operation_id",
+              "connection_id",
+              "connection"
+            ],
+            "title": "ConnectionUpdateRequest",
+            "type": "object"
+          },
+          "InputMapping": {
+            "additionalProperties": false,
+            "properties": {
+              "input": {
+                "title": "Input",
+                "type": "boolean"
+              },
+              "output": {
+                "title": "Output",
+                "type": "boolean"
+              },
+              "context": {
+                "title": "Context",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "input",
+              "output",
+              "context"
+            ],
+            "title": "InputMapping",
+            "type": "object"
+          },
+          "NumericThreshold": {
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "numeric",
+                "title": "Type",
+                "type": "string"
+              },
+              "operator": {
+                "enum": [
+                  "lte",
+                  "gte"
+                ],
+                "title": "Operator",
+                "type": "string"
+              },
+              "value": {
+                "title": "Value",
+                "type": "number"
+              }
+            },
+            "required": [
+              "type",
+              "operator",
+              "value"
+            ],
+            "title": "NumericThreshold",
+            "type": "object"
+          },
+          "SingleProjectSelector": {
+            "additionalProperties": false,
+            "description": "단일 project만 지원하는 조회 API의 공개 input schema.",
+            "properties": {
+              "scope": {
+                "default": "current",
+                "enum": [
+                  "current",
+                  "specified"
+                ],
+                "title": "Scope",
+                "type": "string"
+              },
+              "group_code": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Group Code"
+              },
+              "project_code": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Project Code"
+              }
+            },
+            "title": "SingleProjectSelector",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "request": {
+            "$ref": "#/$defs/ConnectionUpdateRequest"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "title": "update_evaluation_connectionArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "$defs": {
+          "BooleanResult": {
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "boolean",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "title": "BooleanResult",
+            "type": "object"
+          },
+          "BooleanThreshold": {
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "boolean",
+                "title": "Type",
+                "type": "string"
+              },
+              "value": {
+                "title": "Value",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "type",
+              "value"
+            ],
+            "title": "BooleanThreshold",
+            "type": "object"
+          },
+          "CategoricalResult": {
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "categorical",
+                "title": "Type",
+                "type": "string"
+              },
+              "categories": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Categories",
+                "type": "array"
+              }
+            },
+            "required": [
+              "type",
+              "categories"
+            ],
+            "title": "CategoricalResult",
+            "type": "object"
+          },
+          "CategoricalThreshold": {
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "categorical",
+                "title": "Type",
+                "type": "string"
+              },
+              "values": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Values",
+                "type": "array"
+              }
+            },
+            "required": [
+              "type",
+              "values"
+            ],
+            "title": "CategoricalThreshold",
+            "type": "object"
+          },
+          "ErrorDetail": {
+            "additionalProperties": false,
+            "description": "외부에 노출할 수 있는 allowlist error detail.",
+            "properties": {
+              "code": {
+                "title": "Code",
+                "type": "string"
+              },
+              "message": {
+                "title": "Message",
+                "type": "string"
+              },
+              "path": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Path"
+              },
+              "node_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Node Id"
+              },
+              "repair_hint": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Repair Hint"
+              },
+              "next_action": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Next Action"
+              },
+              "retryable": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Retryable"
+              },
+              "details": {
+                "anyOf": [
+                  {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "integer"
+                        }
+                      ]
+                    },
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Details"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "title": "ErrorDetail",
+            "type": "object"
+          },
+          "EvaluationConnection": {
+            "additionalProperties": false,
+            "properties": {
+              "enabled": {
+                "title": "Enabled",
+                "type": "boolean"
+              },
+              "sampling_percentage": {
+                "maximum": 100,
+                "minimum": 0,
+                "title": "Sampling Percentage",
+                "type": "integer"
+              },
+              "input_mapping": {
+                "$ref": "#/$defs/InputMapping"
+              },
+              "alert_threshold": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/NumericThreshold"
+                  },
+                  {
+                    "$ref": "#/$defs/BooleanThreshold"
+                  },
+                  {
+                    "$ref": "#/$defs/CategoricalThreshold"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Alert Threshold"
+              },
+              "id": {
+                "pattern": "^evc_[0-9a-f]{64}$",
+                "title": "Id",
+                "type": "string"
+              },
+              "multi_agent_id": {
+                "title": "Multi Agent Id",
+                "type": "string"
+              },
+              "target_version_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Target Version Id"
+              },
+              "deploy_version": {
+                "title": "Deploy Version",
+                "type": "integer"
+              },
+              "target_type": {
+                "enum": [
+                  "multi_agent",
+                  "agent_node"
+                ],
+                "title": "Target Type",
+                "type": "string"
+              },
+              "agent_node_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Agent Node Id"
+              },
+              "target_deleted": {
+                "title": "Target Deleted",
+                "type": "boolean"
+              },
+              "target_identity_unresolved": {
+                "title": "Target Identity Unresolved",
+                "type": "boolean"
+              },
+              "evaluator_id": {
+                "pattern": "^evl_[0-9a-f]{64}$",
+                "title": "Evaluator Id",
+                "type": "string"
+              },
+              "group_code": {
+                "title": "Group Code",
+                "type": "string"
+              },
+              "project_code": {
+                "title": "Project Code",
+                "type": "string"
+              },
+              "revision": {
+                "title": "Revision",
+                "type": "integer"
+              },
+              "result_schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/NumericResult"
+                  },
+                  {
+                    "$ref": "#/$defs/BooleanResult"
+                  },
+                  {
+                    "$ref": "#/$defs/CategoricalResult"
+                  }
+                ],
+                "title": "Result Schema"
+              },
+              "evaluator_archived": {
+                "title": "Evaluator Archived",
+                "type": "boolean"
+              },
+              "created_at": {
+                "title": "Created At",
+                "type": "integer"
+              },
+              "updated_at": {
+                "title": "Updated At",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "enabled",
+              "sampling_percentage",
+              "input_mapping",
+              "alert_threshold",
+              "id",
+              "multi_agent_id",
+              "target_version_id",
+              "deploy_version",
+              "target_type",
+              "agent_node_id",
+              "target_deleted",
+              "target_identity_unresolved",
+              "evaluator_id",
+              "group_code",
+              "project_code",
+              "revision",
+              "result_schema",
+              "evaluator_archived",
+              "created_at",
+              "updated_at"
+            ],
+            "title": "EvaluationConnection",
+            "type": "object"
+          },
+          "InputMapping": {
+            "additionalProperties": false,
+            "properties": {
+              "input": {
+                "title": "Input",
+                "type": "boolean"
+              },
+              "output": {
+                "title": "Output",
+                "type": "boolean"
+              },
+              "context": {
+                "title": "Context",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "input",
+              "output",
+              "context"
+            ],
+            "title": "InputMapping",
+            "type": "object"
+          },
+          "NumericResult": {
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "numeric",
+                "title": "Type",
+                "type": "string"
+              },
+              "minimum": {
+                "title": "Minimum",
+                "type": "number"
+              },
+              "maximum": {
+                "title": "Maximum",
+                "type": "number"
+              }
+            },
+            "required": [
+              "type",
+              "minimum",
+              "maximum"
+            ],
+            "title": "NumericResult",
+            "type": "object"
+          },
+          "NumericThreshold": {
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "numeric",
+                "title": "Type",
+                "type": "string"
+              },
+              "operator": {
+                "enum": [
+                  "lte",
+                  "gte"
+                ],
+                "title": "Operator",
+                "type": "string"
+              },
+              "value": {
+                "title": "Value",
+                "type": "number"
+              }
+            },
+            "required": [
+              "type",
+              "operator",
+              "value"
+            ],
+            "title": "NumericThreshold",
+            "type": "object"
+          },
+          "ProjectContextTarget": {
+            "additionalProperties": false,
+            "properties": {
+              "group_code": {
+                "title": "Group Code",
+                "type": "string"
+              },
+              "group_name": {
+                "title": "Group Name",
+                "type": "string"
+              },
+              "project_code": {
+                "title": "Project Code",
+                "type": "string"
+              },
+              "project_name": {
+                "title": "Project Name",
+                "type": "string"
+              }
+            },
+            "required": [
+              "group_code",
+              "group_name",
+              "project_code",
+              "project_name"
+            ],
+            "title": "ProjectContextTarget",
+            "type": "object"
+          },
+          "ProjectExecutionContext": {
+            "additionalProperties": false,
+            "properties": {
+              "scope": {
+                "enum": [
+                  "current",
+                  "specified",
+                  "all"
+                ],
+                "title": "Scope",
+                "type": "string"
+              },
+              "selection_source": {
+                "enum": [
+                  "auto_selected",
+                  "user_selected",
+                  "specified",
+                  "all"
+                ],
+                "title": "Selection Source",
+                "type": "string"
+              },
+              "projects": {
+                "items": {
+                  "$ref": "#/$defs/ProjectContextTarget"
+                },
+                "title": "Projects",
+                "type": "array"
+              },
+              "requires_confirmation": {
+                "title": "Requires Confirmation",
+                "type": "boolean"
+              },
+              "notice": {
+                "title": "Notice",
+                "type": "string"
+              }
+            },
+            "required": [
+              "scope",
+              "selection_source",
+              "projects",
+              "requires_confirmation",
+              "notice"
+            ],
+            "title": "ProjectExecutionContext",
+            "type": "object"
+          },
+          "ProjectSelectionContext": {
+            "additionalProperties": false,
+            "description": "실제 실행 대상과 구분되는 요청 시점의 저장된 선택.",
+            "properties": {
+              "status": {
+                "enum": [
+                  "selected",
+                  "not_selected",
+                  "unavailable"
+                ],
+                "title": "Status",
+                "type": "string"
+              },
+              "project": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/SelectedProject"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              }
+            },
+            "required": [
+              "status"
+            ],
+            "title": "ProjectSelectionContext",
+            "type": "object"
+          },
+          "SelectedProject": {
+            "additionalProperties": false,
+            "properties": {
+              "group_code": {
+                "title": "Group Code",
+                "type": "string"
+              },
+              "group_name": {
+                "title": "Group Name",
+                "type": "string"
+              },
+              "project_code": {
+                "title": "Project Code",
+                "type": "string"
+              },
+              "project_name": {
+                "title": "Project Name",
+                "type": "string"
+              },
+              "selection_source": {
+                "enum": [
+                  "auto_selected",
+                  "user_selected"
+                ],
+                "title": "Selection Source",
+                "type": "string"
+              }
+            },
+            "required": [
+              "group_code",
+              "group_name",
+              "project_code",
+              "project_name",
+              "selection_source"
+            ],
+            "title": "SelectedProject",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/EvaluationConnection"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ErrorDetail"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "project_context": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ProjectExecutionContext"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "selection_context": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ProjectSelectionContext"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "title": "ResultEnvelope[EvaluationConnection]",
         "type": "object"
       }
     }
