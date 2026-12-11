@@ -1,6 +1,6 @@
 {
   "source_repository": "wanteddev/ennoia-mcp-server",
-  "source_revision": "f3490c43a5f9a232df6bc2bd3cf0eb6e647d9960",
+  "source_revision": "5aa65e924748ba5800813ef349b652988382f0fb",
   "tools": [
     "add_ennoia_mcp_server",
     "cancel_saved_multi_agent_test",

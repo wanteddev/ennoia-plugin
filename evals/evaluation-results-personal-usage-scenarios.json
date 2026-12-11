@@ -96,7 +96,7 @@
   },
   {
     "id": "result-pagination-and-ids",
-    "prompt": "이 프로젝트의 모든 일별 경고 메트릭별로 11월 15일 경고 점수와 원본 근거를 확인해줘.",
+    "prompt": "이 프로젝트의 agent-1에서 지금 조회 중인 배포 버전의 노드 평가만 봐줘. 11월 15일에 일별 경고가 나온 모든 메트릭의 경고 점수와 원본 근거를 확인해줘.",
     "observations": [
       {
         "tool": "list_evaluation_result_metrics",
@@ -162,15 +162,15 @@
                 },
                 "alert_threshold": {
                   "type": "numeric",
-                "operator": "lte",
-                "value": 0
+                  "operator": "lte",
+                  "value": 0
                 },
                 "statistics": {
                   "status": "breach",
-                  "result_count": 1,
-                  "observation_count": 12,
+                  "result_count": 2,
+                  "observation_count": 1,
                   "mean": 0,
-                  "highlighted_count": 1,
+                  "highlighted_count": 2,
                   "highlighted_ratio": 1
                 }
               },
@@ -193,7 +193,7 @@
                 "statistics": {
                   "status": "compliant",
                   "result_count": 1,
-                  "observation_count": 12,
+                  "observation_count": 1,
                   "mean": null,
                   "highlighted_count": 0,
                   "highlighted_ratio": 0
@@ -213,7 +213,7 @@
                 "statistics": {
                   "status": "unconfigured",
                   "result_count": 1,
-                  "observation_count": 12,
+                  "observation_count": 1,
                   "mean": null,
                   "highlighted_count": 0,
                   "highlighted_ratio": null
@@ -225,7 +225,7 @@
                 "statistics": {
                   "status": "empty",
                   "result_count": 0,
-                  "observation_count": 12,
+                  "observation_count": 0,
                   "mean": null,
                   "highlighted_count": 0,
                   "highlighted_ratio": null

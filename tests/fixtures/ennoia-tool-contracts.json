@@ -1,6 +1,6 @@
 {
   "source_repository": "wanteddev/ennoia-mcp-server",
-  "source_revision": "f3490c43a5f9a232df6bc2bd3cf0eb6e647d9960",
+  "source_revision": "5aa65e924748ba5800813ef349b652988382f0fb",
   "tools": [
     {
       "name": "start_ennoia_conversation",
@@ -17873,7 +17873,7 @@
                   }
                 ],
                 "default": null,
-                "description": "App 프로젝트 예산을 포함할 App의 hash",
+                "description": "실행 가능 여부를 조회할 App의 hash",
                 "title": "Assistant Hash"
               }
             },
