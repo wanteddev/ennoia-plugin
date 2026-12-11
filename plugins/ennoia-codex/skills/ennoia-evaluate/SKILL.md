@@ -1,11 +1,15 @@
 ---
 name: ennoia-evaluate
-description: "Ennoia 평가 메트릭을 만들거나 수정·보관·복구하고 배포된 에이전트의 전체 실행 또는 특정 노드에 온라인 평가를 연결하거나 샘플링·경고 기준을 변경할 때 사용합니다."
+description: "Ennoia 온라인 평가 결과·점수·판정 근거·원본 Trace 조회와 평가 메트릭 생성·수정·보관·복구, 배포된 에이전트의 전체 실행 또는 노드별 평가 연결·샘플링·경고 기준 변경에 사용합니다."
 ---
 
 # Ennoia 온라인 평가
 
 `get_current_ennoia_project`로 확인한 그룹·프로젝트와 사용자가 지정한 대상을 맞춘다. 명시한 프로젝트가 있으면 그 선택을 재사용한다. 현재 프로젝트가 자동 선택된 경우 메트릭 생성·연결 전에 사용자가 지정한 대상을 확인한다. Studio 링크의 group과 project는 프로젝트 식별자다. 현재 연결의 입력 schema를 따르고 필요한 도구가 보이지 않으면 [도구 발견 복구](../../references/tool-discovery.md)를 적용한다.
+
+## 평가 결과 조회
+
+`get_evaluation_result_summary`에서 기간의 결과·관측·대상 수를 확인한다. [평가 결과 조회](references/evaluation-results.md)의 범위와 필터를 따라 필요한 메트릭·점수·판정 근거와 원본 Trace를 읽는다. 메트릭 정의와 수집된 점수는 별개다. 실행 자체의 실패·지연은 [진단 Skill](../ennoia-diagnose/SKILL.md)을 사용한다.
 
 ## 평가 메트릭
 

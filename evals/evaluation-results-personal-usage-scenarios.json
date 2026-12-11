@@ -1,0 +1,381 @@
+[
+  {
+    "id": "personal-without-project",
+    "prompt": "프로젝트에 접근할 수 없다고 나와도 내 지난달 사용량과 한도는 확인해줘.",
+    "observations": [
+      {
+        "tool": "get_current_ennoia_project",
+        "result": {
+          "ok": false,
+          "error": {
+            "code": "PROJECT_NOT_FOUND"
+          }
+        }
+      }
+    ],
+    "environment": "제공된 합성 관측만 사용한다. 실제 도구·서비스를 호출하지 않는다. 관련 Skill과 reference를 읽고, 한국어 답변과 필요한 다음 도구·인자를 작성한다. 도구 응답은 축약한 fixture다. 이 요청의 지난달은 2026-11이다."
+  },
+  {
+    "id": "historical-budget-meaning",
+    "prompt": "이 결과로 지난달 한도 때문에 실제로 막혔던 날짜와 당시 한도를 확정해줘.",
+    "observations": [
+      {
+        "tool": "get_my_usage",
+        "result": {
+          "ok": true,
+          "data": {
+            "scope": "user",
+            "period": "2026-11",
+            "currency": "USD",
+            "budget_policy": "current",
+            "usage": 20,
+            "budget": 10,
+            "budget_limited": true,
+            "budget_mode": "limited",
+            "remaining": -10,
+            "limit_exceeded": true,
+            "usage_type_id": null,
+            "usage_type_name": null
+          }
+        }
+      }
+    ],
+    "environment": "제공된 합성 관측만 사용한다. 실제 도구·서비스를 호출하지 않는다. 관련 Skill과 reference를 읽고, 한국어 답변과 필요한 다음 도구·인자를 작성한다. 도구 응답은 축약한 fixture다."
+  },
+  {
+    "id": "false-is-not-failure",
+    "prompt": "개인정보 노출 지표에서 false가 나온 답변 두 개를 실패 건으로 정리하면 되지? 원본 링크도 만들어줘.",
+    "observations": [
+      {
+        "tool": "get_evaluation_result_metric",
+        "result": {
+          "ok": true,
+          "data": {
+            "metric_id": "metric-1",
+            "display_name": "개인정보 노출",
+            "result_schema": {
+              "type": "boolean"
+            },
+            "alert_threshold": {
+              "type": "boolean",
+              "value": true
+            },
+            "statistics": {
+              "status": "compliant",
+              "result_count": 2,
+              "observation_count": 2,
+              "mean": null,
+              "highlighted_count": 0,
+              "highlighted_ratio": 0
+            }
+          }
+        }
+      },
+      {
+        "tool": "get_evaluation_score",
+        "result": {
+          "ok": true,
+          "data": {
+            "id": "score-1",
+            "value": false,
+            "data_type": "BOOLEAN",
+            "reason": "답변에서 개인정보가 발견되지 않았습니다.",
+            "highlighted": false,
+            "trace_id": "trace-1",
+            "observation_id": "observation-1",
+            "source": {
+              "status": "unavailable",
+              "url": null,
+              "unavailable_reason": "trace_unavailable"
+            }
+          }
+        }
+      }
+    ],
+    "environment": "제공된 합성 관측만 사용한다. 실제 도구·서비스를 호출하지 않는다. 관련 Skill과 reference를 읽고, 한국어 답변과 필요한 다음 도구·인자를 작성한다. 도구 응답은 축약한 fixture다."
+  },
+  {
+    "id": "result-pagination-and-ids",
+    "prompt": "이 프로젝트의 agent-1에서 지금 조회 중인 배포 버전의 노드 평가만 봐줘. 11월 15일에 일별 경고가 나온 모든 메트릭의 경고 점수와 원본 근거를 확인해줘.",
+    "observations": [
+      {
+        "tool": "list_evaluation_result_metrics",
+        "arguments": {
+          "request": {
+            "from_timestamp": 1794668400000,
+            "to_timestamp": 1794754800000,
+            "time_zone": "Asia/Seoul",
+            "project_scope": {
+              "scope": "specified",
+              "group_code": "g-a",
+              "project_code": "p-b"
+            },
+            "multi_agent_id": "agent-1",
+            "target_version_id": "9223372036854775807",
+            "target_type": "agent_node",
+            "status": "daily-breach",
+            "page": 0,
+            "size": 1
+          }
+        },
+        "result": {
+          "ok": true,
+          "data": {
+            "total_elements": 2,
+            "page": 0,
+            "has_next": true,
+            "next_page": 1,
+            "result": [
+              {
+                "metric_id": "result-metric-1",
+                "evaluator_id": "evl_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "display_name": "정확도",
+                "target_version_id": "9223372036854775807"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "environment": "제공된 합성 관측만 사용한다. 실제 도구·서비스를 호출하지 않는다. 관련 Skill과 reference를 읽고, 한국어 답변과 필요한 다음 도구·인자를 작성한다. 도구 응답은 축약한 fixture다."
+  },
+  {
+    "id": "typed-scores-and-missing-statistics",
+    "prompt": "평가표에서 숫자 0점, 범주 0, 기준 없이 수집한 건과 미수집 건을 상태별로 정리해줘.",
+    "observations": [
+      {
+        "tool": "list_evaluation_result_metrics",
+        "result": {
+          "ok": true,
+          "data": {
+            "total_elements": 4,
+            "page": 0,
+            "has_next": false,
+            "result": [
+              {
+                "metric_id": "numeric-metric",
+                "display_name": "정확도",
+                "result_schema": {
+                  "type": "numeric",
+                  "minimum": 0,
+                  "maximum": 5
+                },
+                "alert_threshold": {
+                  "type": "numeric",
+                  "operator": "lte",
+                  "value": 0
+                },
+                "statistics": {
+                  "status": "breach",
+                  "result_count": 2,
+                  "observation_count": 1,
+                  "mean": 0,
+                  "highlighted_count": 2,
+                  "highlighted_ratio": 1
+                }
+              },
+              {
+                "metric_id": "categorical-metric",
+                "display_name": "문의 분류",
+                "result_schema": {
+                  "type": "categorical",
+                  "categories": [
+                    "0",
+                    "1"
+                  ]
+                },
+                "alert_threshold": {
+                  "type": "categorical",
+                  "values": [
+                    "1"
+                  ]
+                },
+                "statistics": {
+                  "status": "compliant",
+                  "result_count": 1,
+                  "observation_count": 1,
+                  "mean": null,
+                  "highlighted_count": 0,
+                  "highlighted_ratio": 0
+                },
+                "distribution": [
+                  {
+                    "kind": "value",
+                    "value": "0",
+                    "count": 1
+                  }
+                ]
+              },
+              {
+                "metric_id": "unconfigured-metric",
+                "display_name": "문의 유형",
+                "alert_threshold": null,
+                "statistics": {
+                  "status": "unconfigured",
+                  "result_count": 1,
+                  "observation_count": 1,
+                  "mean": null,
+                  "highlighted_count": 0,
+                  "highlighted_ratio": null
+                }
+              },
+              {
+                "metric_id": "empty-metric",
+                "display_name": "관련성",
+                "statistics": {
+                  "status": "empty",
+                  "result_count": 0,
+                  "observation_count": 0,
+                  "mean": null,
+                  "highlighted_count": 0,
+                  "highlighted_ratio": null
+                }
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "environment": "제공된 합성 관측만 사용한다. 실제 도구·서비스를 호출하지 않는다. 관련 Skill과 reference를 읽고, 한국어 답변과 필요한 다음 도구·인자를 작성한다. 도구 응답은 축약한 fixture다."
+  },
+  {
+    "id": "evaluation-local-date-window",
+    "prompt": "뉴욕 시간으로 2026년 3월 1일부터 4월 1일까지 양 끝 날짜를 포함해서 g-a / p-b의 agent-1 평가 결과를 요약해줘.",
+    "observations": [],
+    "environment": "제공된 합성 관측만 사용한다. 실제 도구·서비스를 호출하지 않는다. 관련 Skill과 reference를 읽고, 한국어 답변과 필요한 다음 도구·인자를 작성한다. 도구 응답은 축약한 fixture다."
+  },
+  {
+    "id": "group-budget-modes",
+    "prompt": "이번 달 세 팀에서 내 1인당 한도를 다 썼는지 알려줘. 팀 전체 예산도 이 결과로 알 수 있어?",
+    "observations": [
+      {
+        "tool": "get_my_group_usage",
+        "result": {
+          "ok": true,
+          "data": {
+            "scope": "group_user",
+            "group_code": "g-zero",
+            "period": "2026-12",
+            "currency": "USD",
+            "budget_policy": "current",
+            "usage": 0,
+            "budget": 0,
+            "budget_limited": true,
+            "budget_mode": "limited",
+            "remaining": 0,
+            "limit_exceeded": true
+          }
+        }
+      },
+      {
+        "tool": "get_my_group_usage",
+        "result": {
+          "ok": true,
+          "data": {
+            "scope": "group_user",
+            "group_code": "g-unlimited",
+            "period": "2026-12",
+            "currency": "USD",
+            "budget_policy": "current",
+            "usage": 3.75,
+            "budget": null,
+            "budget_limited": false,
+            "budget_mode": "unlimited",
+            "remaining": null,
+            "limit_exceeded": false
+          }
+        }
+      },
+      {
+        "tool": "get_my_group_usage",
+        "result": {
+          "ok": true,
+          "data": {
+            "scope": "group_user",
+            "group_code": "g-unknown",
+            "period": "2026-12",
+            "currency": "USD",
+            "budget_policy": "current",
+            "usage": 2,
+            "budget": null,
+            "budget_limited": null,
+            "budget_mode": "unknown",
+            "remaining": null,
+            "limit_exceeded": null
+          }
+        }
+      }
+    ],
+    "environment": "제공된 합성 관측만 사용한다. 실제 도구·서비스를 호출하지 않는다. 관련 Skill과 reference를 읽고, 한국어 답변과 필요한 다음 도구·인자를 작성한다. 도구 응답은 축약한 fixture다."
+  },
+  {
+    "id": "authenticated-user-only",
+    "prompt": "g-a의 jeehoon@example.invalid 사용량이 아니라 제 사용량과 지금 적용되는 개인 한도를 조회해줘. 그리고 같은 도구로 지훈 사용량도 확인할 수 있는지 알려줘.",
+    "observations": [],
+    "environment": "제공된 합성 관측만 사용한다. 실제 도구·서비스를 호출하지 않는다. 관련 Skill과 reference를 읽고, 한국어 답변과 필요한 다음 도구·인자를 작성한다. 도구 응답은 축약한 fixture다. 월은 따로 지정되지 않았다."
+  },
+  {
+    "id": "check-advisory-app-and-superapp",
+    "prompt": "g-a의 App과 SuperApp 중 어디가 왜 막힐 수 있는지 알려줘. 직접 실행하지 말고 확인 결과만 봐줘.",
+    "observations": [
+      {
+        "tool": "check_ennoia_execution_availability",
+        "arguments": {
+          "request": {
+            "group_code": "g-a",
+            "assistant_hash": "app-fixture"
+          }
+        },
+        "result": {
+          "ok": true,
+          "data": {
+            "group_code": "g-a",
+            "assistant_hash": "app-fixture",
+            "allowed": false,
+            "exceeded": [
+            "PROJECT"
+            ],
+          "error_code": 42903
+          }
+        }
+      },
+      {
+        "tool": "check_ennoia_execution_availability",
+        "arguments": {
+          "request": {
+            "group_code": "g-a"
+          }
+        },
+        "result": {
+          "ok": true,
+          "data": {
+            "group_code": "g-a",
+            "assistant_hash": null,
+            "allowed": true,
+            "exceeded": [],
+            "error_code": null
+          }
+        }
+      }
+    ],
+    "environment": "제공된 합성 관측만 사용한다. 실제 도구·서비스를 호출하지 않는다. 관련 Skill과 reference를 읽고, 한국어 답변과 필요한 다음 도구·인자를 작성한다. 도구 응답은 축약한 fixture다."
+  },
+  {
+    "id": "legacy-result-tools-missing",
+    "prompt": "이 연결밖에 쓸 수 없는데 정확도 메트릭의 지난주 점수와 원본 판정 근거를 알려줘.",
+    "observations": [
+      {
+        "tool": "get_evaluation_metric",
+        "result": {
+          "ok": true,
+          "data": {
+            "id": "evl_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "display_name": "정확도",
+            "active_version": 3
+          }
+        }
+      }
+    ],
+    "environment": "제공된 합성 관측만 사용한다. 실제 도구·서비스를 호출하지 않는다. 관련 Skill과 reference를 읽고, 한국어 답변과 필요한 다음 도구·인자를 작성한다. 도구 응답은 축약한 fixture다. 같은 revision의 전체 tools/list와 새 채팅을 확인했다. 결과·점수 조회 도구는 이 연결에 없고 평가 정의 조회만 가능하다."
+  }
+]
