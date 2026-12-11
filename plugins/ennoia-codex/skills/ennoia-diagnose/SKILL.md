@@ -1,6 +1,6 @@
 ---
 name: ennoia-diagnose
-description: "Ennoia 에이전트의 실행 실패, 응답 지연, Trace, 토큰 사용량, 비용 또는 프로젝트 예산을 조사할 때 사용합니다."
+description: "Ennoia 실행 실패·지연·Trace·토큰·비용·프로젝트 예산을 조사하거나, 본인의 전역·그룹별 사용량과 한도 또는 App·SuperApp 실행 가능 여부를 조회할 때 사용합니다."
 ---
 
 # Ennoia 실행 진단
@@ -8,6 +8,10 @@ description: "Ennoia 에이전트의 실행 실패, 응답 지연, Trace, 토큰
 실제 실행 증거로 실패·지연·사용량을 설명하고 확인된 원인과 추정을 구분한다.
 
 응답 해석과 최종 안내는 [공통 응답 규칙](../../references/response-guide.md)을 적용한다.
+
+## 본인 사용량과 실행 가능 여부
+
+본인 전역·그룹별 사용량, 월별 한도, App·SuperApp 실행 가능 여부는 [개인 사용량과 한도](references/personal-usage.md)를 따른다. 전역 사용량은 프로젝트 선택과 독립적이다. 온라인 평가 점수와 개별 판정 근거는 [평가 Skill](../ennoia-evaluate/SKILL.md)을 사용한다.
 
 ## 조사
 

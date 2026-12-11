@@ -119,6 +119,10 @@
 
 [도구 발견 시나리오](tool-discovery-scenarios.json)의 6개 합성 입력은 부분 목록, 연결 revision 차이와 reload 후 목록 유지, 기존 테스트 조회 누락, 서버 pagination 미완료, 새 연결에서도 같은 revision에 도구가 없는 경우, 실제 인증 오류를 구분한다. 같은 case에 기존·후보 Skill을 적용한 다음 [평가 기준](tool-discovery-rubric.md)으로 판정한다. 원래 지침도 준수한 사례를 개선으로 계산하지 않으며, 합성 적용 평가와 실제 host의 목록 갱신 검증은 별도다.
 
+## 평가 결과와 개인 사용량 조회
+
+[조회 시나리오](evaluation-results-personal-usage-scenarios.json)와 [평가 기준](evaluation-results-personal-usage-rubric.md)은 결과 ID·페이지·현지 날짜·점수 타입·원본 근거, 본인/그룹 사용량과 현재 한도, App·SuperApp 실행 가능 판정을 다룬다. 독립 평가에는 입력과 고정 카탈로그를 제공하고 답변 작성 후 기준을 적용한다. 합성 관측은 실제 host·API 검증과 별개다.
+
 ## 실제 성능 비교
 
 배포 후 첫 사용과 재조회는 [배포 사용 안내 시나리오](deployment-usage-scenarios.json)와 [평가 기준](deployment-usage-rubric.md)으로 확인한다. 링크·키 설정·기본 cURL, 실제 대상과 고정 버전, 구 서버, 개인 연결·승인 미확인, 안내 생성 실패를 포함한다. 합성 평가를 실제 API 호출 성공으로 기록하지 않는다.

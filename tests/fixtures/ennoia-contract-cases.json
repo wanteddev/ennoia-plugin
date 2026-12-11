@@ -2157,5 +2157,815 @@
         "target_version_id": "9007199254740993"
       }
     }
+  },
+  {
+    "tool": "get_evaluation_result_summary",
+    "kind": "input",
+    "valid": true,
+    "value": {
+      "request": {
+        "from_timestamp": 1794668400000,
+        "to_timestamp": 1794754800000,
+        "time_zone": "Asia/Seoul",
+        "multi_agent_id": "fixture-agent",
+        "project_scope": {
+          "scope": "specified",
+          "group_code": "fixture-group",
+          "project_code": "fixture-project"
+        }
+      }
+    }
+  },
+  {
+    "tool": "get_evaluation_result_summary",
+    "kind": "input",
+    "valid": false,
+    "value": {
+      "request": {
+        "from_timestamp": 1794668400000,
+        "to_timestamp": 1794754800000
+      }
+    }
+  },
+  {
+    "tool": "get_evaluation_result_summary",
+    "kind": "input",
+    "valid": false,
+    "value": {
+      "request": {
+        "from_timestamp": 1794668400000,
+        "to_timestamp": 1794754800000,
+        "time_zone": "Asia/Seoul",
+        "project_scope": {
+          "scope": "all"
+        }
+      }
+    }
+  },
+  {
+    "tool": "get_evaluation_result_summary",
+    "kind": "output",
+    "valid": true,
+    "value": {
+      "ok": true,
+      "data": {
+        "from_timestamp": 1794668400000,
+        "to_timestamp": 1794754800000,
+        "time_zone": "Asia/Seoul",
+        "multi_agent_id": "fixture-agent",
+        "result_count": 0,
+        "observation_count": 0,
+        "target_count": 0
+      }
+    }
+  },
+  {
+    "tool": "list_evaluation_result_targets",
+    "kind": "input",
+    "valid": true,
+    "value": {
+      "request": {
+        "from_timestamp": 1794668400000,
+        "to_timestamp": 1794754800000,
+        "time_zone": "Asia/Seoul",
+        "multi_agent_id": "fixture-agent",
+        "project_scope": {
+          "scope": "specified",
+          "group_code": "fixture-group",
+          "project_code": "fixture-project"
+        },
+        "page": 0,
+        "size": 1
+      }
+    }
+  },
+  {
+    "tool": "list_evaluation_result_targets",
+    "kind": "input",
+    "valid": false,
+    "value": {
+      "request": {
+        "from_timestamp": 1794668400000,
+        "to_timestamp": 1794754800000,
+        "time_zone": "Asia/Seoul",
+        "multi_agent_id": "fixture-agent",
+        "project_scope": {
+          "scope": "specified",
+          "group_code": "fixture-group",
+          "project_code": "fixture-project"
+        },
+        "page": -1,
+        "size": 101
+      }
+    }
+  },
+  {
+    "tool": "list_evaluation_result_targets",
+    "kind": "output",
+    "valid": true,
+    "value": {
+      "ok": true,
+      "data": {
+        "total_elements": 2,
+        "page": 0,
+        "has_next": true,
+        "next_page": 1,
+        "result": [
+          {
+            "target_id": "fixture-target-version",
+            "multi_agent_id": "fixture-agent",
+            "display_name": "고객응대봇",
+            "kind": "ui",
+            "connection_count": 2,
+            "metric_count": 2,
+            "result_count": 4,
+            "node_observation_count": 0,
+            "whole_observation_count": 3
+          }
+        ]
+      }
+    }
+  },
+  {
+    "tool": "list_evaluation_result_metrics",
+    "kind": "input",
+    "valid": true,
+    "value": {
+      "request": {
+        "from_timestamp": 1794668400000,
+        "to_timestamp": 1794754800000,
+        "time_zone": "Asia/Seoul",
+        "multi_agent_id": "fixture-agent",
+        "project_scope": {
+          "scope": "specified",
+          "group_code": "fixture-group",
+          "project_code": "fixture-project"
+        },
+        "page": 2,
+        "size": 100,
+        "target_version_id": "9223372036854775807",
+        "target_type": "agent_node",
+        "evaluator_id": "evl_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "status": "daily-breach"
+      }
+    }
+  },
+  {
+    "tool": "list_evaluation_result_metrics",
+    "kind": "input",
+    "valid": false,
+    "value": {
+      "request": {
+        "from_timestamp": 1794668400000,
+        "to_timestamp": 1794754800000,
+        "time_zone": "Asia/Seoul",
+        "multi_agent_id": "fixture-agent",
+        "project_scope": {
+          "scope": "specified",
+          "group_code": "fixture-group",
+          "project_code": "fixture-project"
+        },
+        "target_version_id": 9223372036854775807,
+        "target_type": "agent_node",
+        "evaluator_id": "evl_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "status": "daily-breach"
+      }
+    }
+  },
+  {
+    "tool": "list_evaluation_result_metrics",
+    "kind": "input",
+    "valid": false,
+    "value": {
+      "request": {
+        "from_timestamp": 1794668400000,
+        "to_timestamp": 1794754800000,
+        "time_zone": "Asia/Seoul",
+        "multi_agent_id": "fixture-agent",
+        "project_scope": {
+          "scope": "specified",
+          "group_code": "fixture-group",
+          "project_code": "fixture-project"
+        },
+        "target_version_id": "9223372036854775807",
+        "target_type": "agent_node",
+        "evaluator_id": "evl_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "status": "failed"
+      }
+    }
+  },
+  {
+    "tool": "list_evaluation_result_metrics",
+    "kind": "output",
+    "valid": true,
+    "value": {
+      "ok": true,
+      "data": {
+        "total_elements": 0,
+        "page": 0,
+        "has_next": false,
+        "result": []
+      }
+    }
+  },
+  {
+    "tool": "get_evaluation_result_metric",
+    "kind": "input",
+    "valid": true,
+    "value": {
+      "request": {
+        "from_timestamp": 1794668400000,
+        "to_timestamp": 1794754800000,
+        "time_zone": "Asia/Seoul",
+        "multi_agent_id": "fixture-agent",
+        "project_scope": {
+          "scope": "specified",
+          "group_code": "fixture-group",
+          "project_code": "fixture-project"
+        },
+        "metric_id": "fixture-result-metric"
+      }
+    }
+  },
+  {
+    "tool": "get_evaluation_result_metric",
+    "kind": "input",
+    "valid": false,
+    "value": {
+      "request": {
+        "from_timestamp": 1794668400000,
+        "to_timestamp": 1794754800000,
+        "time_zone": "Asia/Seoul",
+        "multi_agent_id": "fixture-agent",
+        "project_scope": {
+          "scope": "specified",
+          "group_code": "fixture-group",
+          "project_code": "fixture-project"
+        },
+        "evaluator_id": "evl_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  },
+  {
+    "tool": "get_evaluation_result_metric",
+    "kind": "output",
+    "valid": true,
+    "value": {
+      "ok": true,
+      "data": {
+        "metric_id": "fixture-result-metric",
+        "evaluator_id": "evl_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "evaluator_connection_id": "evc_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "applied_connection_revision": 2,
+        "display_name": "개인정보 노출",
+        "result_schema": {
+          "type": "boolean"
+        },
+        "alert_threshold": {
+          "type": "boolean",
+          "value": true
+        },
+        "connection_status": "enabled",
+        "multi_agent_id": "fixture-agent",
+        "target_version_id": "9223372036854775807",
+        "deploy_version": 4,
+        "target_type": "agent_node",
+        "agent_node_id": "fixture-node",
+        "statistics": {
+          "status": "compliant",
+          "result_count": 1,
+          "observation_count": 1,
+          "mean": null,
+          "highlighted_count": 0,
+          "highlighted_ratio": 0
+        },
+        "distribution": [
+          {
+            "bucket_id": "false",
+            "kind": "value",
+            "value": false,
+            "lower": null,
+            "upper": null,
+            "upper_inclusive": false,
+            "count": 1,
+            "ratio": 1,
+            "highlighted_count": 0
+          }
+        ],
+        "days": [],
+        "target_identity_unresolved": false
+      }
+    }
+  },
+  {
+    "tool": "list_evaluation_scores",
+    "kind": "input",
+    "valid": true,
+    "value": {
+      "request": {
+        "from_timestamp": 1794668400000,
+        "to_timestamp": 1794754800000,
+        "time_zone": "Asia/Seoul",
+        "multi_agent_id": "fixture-agent",
+        "project_scope": {
+          "scope": "specified",
+          "group_code": "fixture-group",
+          "project_code": "fixture-project"
+        },
+        "metric_id": "fixture-result-metric",
+        "day": "2026-11-15",
+        "bucket_id": "false",
+        "highlighted": false,
+        "page": 0,
+        "size": 1
+      }
+    }
+  },
+  {
+    "tool": "list_evaluation_scores",
+    "kind": "input",
+    "valid": false,
+    "value": {
+      "request": {
+        "from_timestamp": 1794668400000,
+        "to_timestamp": 1794754800000,
+        "time_zone": "Asia/Seoul",
+        "multi_agent_id": "fixture-agent",
+        "project_scope": {
+          "scope": "specified",
+          "group_code": "fixture-group",
+          "project_code": "fixture-project"
+        },
+        "metric_id": "fixture-result-metric",
+        "day": "2026-11-15",
+        "bucket_id": "false",
+        "highlighted": "false"
+      }
+    }
+  },
+  {
+    "tool": "get_evaluation_score",
+    "kind": "input",
+    "valid": true,
+    "value": {
+      "request": {
+        "from_timestamp": 1794668400000,
+        "to_timestamp": 1794754800000,
+        "time_zone": "Asia/Seoul",
+        "multi_agent_id": "fixture-agent",
+        "project_scope": {
+          "scope": "specified",
+          "group_code": "fixture-group",
+          "project_code": "fixture-project"
+        },
+        "metric_id": "fixture-result-metric",
+        "day": "2026-11-15",
+        "bucket_id": "false",
+        "highlighted": false,
+        "score_id": "fixture-score"
+      }
+    }
+  },
+  {
+    "tool": "get_evaluation_score",
+    "kind": "input",
+    "valid": false,
+    "value": {
+      "request": {
+        "from_timestamp": 1794668400000,
+        "to_timestamp": 1794754800000,
+        "time_zone": "Asia/Seoul",
+        "multi_agent_id": "fixture-agent",
+        "project_scope": {
+          "scope": "specified",
+          "group_code": "fixture-group",
+          "project_code": "fixture-project"
+        },
+        "metric_id": "fixture-result-metric",
+        "day": "2026-11-15",
+        "bucket_id": "false",
+        "highlighted": false
+      }
+    }
+  },
+  {
+    "tool": "list_evaluation_scores",
+    "kind": "output",
+    "valid": true,
+    "value": {
+      "ok": true,
+      "data": {
+        "total_elements": 1,
+        "page": 0,
+        "has_next": false,
+        "result": [
+          {
+            "id": "fixture-score",
+            "evaluator_id": "evl_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "evaluator_version": 3,
+            "evaluator_connection_id": "evc_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "evaluator_connection_revision": 2,
+            "multi_agent_id": "fixture-agent",
+            "target_version_id": "9223372036854775807",
+            "deploy_version": 4,
+            "target_type": "agent_node",
+            "agent_node_id": "fixture-node",
+            "stage": "P",
+            "timestamp": 1794668400000,
+            "value": false,
+            "data_type": "BOOLEAN",
+            "reason": "답변에서 개인정보를 발견하지 못했습니다.",
+            "judge_model": "fixture-judge",
+            "environment": "production",
+            "trace_id": "fixture-trace",
+            "observation_id": "fixture-observation",
+            "highlighted": false,
+            "connection_resolution": "exact"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "tool": "get_evaluation_score",
+    "kind": "output",
+    "valid": true,
+    "value": {
+      "ok": true,
+      "data": {
+        "id": "fixture-score",
+        "evaluator_id": "evl_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "evaluator_version": 3,
+        "evaluator_connection_id": "evc_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "evaluator_connection_revision": 2,
+        "multi_agent_id": "fixture-agent",
+        "target_version_id": "9223372036854775807",
+        "deploy_version": 4,
+        "target_type": "agent_node",
+        "agent_node_id": "fixture-node",
+        "stage": "P",
+        "timestamp": 1794668400000,
+        "value": false,
+        "data_type": "BOOLEAN",
+        "reason": "답변에서 개인정보를 발견하지 못했습니다.",
+        "judge_model": "fixture-judge",
+        "environment": "production",
+        "trace_id": "fixture-trace",
+        "observation_id": "fixture-observation",
+        "highlighted": false,
+        "connection_resolution": "exact",
+        "source": {
+          "status": "unavailable",
+          "url": null,
+          "unavailable_reason": "trace_unavailable"
+        }
+      }
+    }
+  },
+  {
+    "tool": "get_evaluation_score",
+    "kind": "output",
+    "valid": true,
+    "value": {
+      "ok": true,
+      "data": {
+        "id": "fixture-score",
+        "evaluator_id": "evl_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "evaluator_version": 3,
+        "evaluator_connection_id": "evc_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "evaluator_connection_revision": 2,
+        "multi_agent_id": "fixture-agent",
+        "target_version_id": "9223372036854775807",
+        "deploy_version": 4,
+        "target_type": "agent_node",
+        "agent_node_id": "fixture-node",
+        "stage": "P",
+        "timestamp": 1794668400000,
+        "value": 0,
+        "data_type": "NUMERIC",
+        "reason": "답변이 정확도 기준을 충족한 항목이 없습니다.",
+        "judge_model": "fixture-judge",
+        "environment": "production",
+        "trace_id": "fixture-trace",
+        "observation_id": "fixture-observation",
+        "highlighted": false,
+        "connection_resolution": "exact",
+        "source": {
+          "status": "unavailable",
+          "url": null,
+          "unavailable_reason": "trace_unavailable"
+        }
+      }
+    }
+  },
+  {
+    "tool": "get_evaluation_score",
+    "kind": "output",
+    "valid": true,
+    "value": {
+      "ok": true,
+      "data": {
+        "id": "fixture-score",
+        "evaluator_id": "evl_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "evaluator_version": 3,
+        "evaluator_connection_id": "evc_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "evaluator_connection_revision": 2,
+        "multi_agent_id": "fixture-agent",
+        "target_version_id": "9223372036854775807",
+        "deploy_version": 4,
+        "target_type": "agent_node",
+        "agent_node_id": "fixture-node",
+        "stage": "P",
+        "timestamp": 1794668400000,
+        "value": "0",
+        "data_type": "CATEGORICAL",
+        "reason": "분류 규칙에 따라 범주 0으로 판단했습니다.",
+        "judge_model": "fixture-judge",
+        "environment": "production",
+        "trace_id": "fixture-trace",
+        "observation_id": "fixture-observation",
+        "highlighted": false,
+        "connection_resolution": "exact",
+        "source": {
+          "status": "unavailable",
+          "url": null,
+          "unavailable_reason": "trace_unavailable"
+        }
+      }
+    }
+  },
+  {
+    "tool": "get_my_usage",
+    "kind": "input",
+    "valid": true,
+    "value": {}
+  },
+  {
+    "tool": "get_my_usage",
+    "kind": "input",
+    "valid": true,
+    "value": {
+      "request": {
+        "period": "2026-11"
+      }
+    }
+  },
+  {
+    "tool": "get_my_usage",
+    "kind": "input",
+    "valid": false,
+    "value": {
+      "request": {
+        "period": "2026-13"
+      }
+    }
+  },
+  {
+    "tool": "get_my_usage",
+    "kind": "input",
+    "valid": false,
+    "value": {
+      "request": {
+        "user_id": "other-user"
+      }
+    }
+  },
+  {
+    "tool": "get_my_usage",
+    "kind": "output",
+    "valid": true,
+    "value": {
+      "ok": true,
+      "data": {
+        "scope": "user",
+        "period": "2026-11",
+        "currency": "USD",
+        "budget_policy": "current",
+        "usage": 20,
+        "budget": 10,
+        "budget_limited": true,
+        "budget_mode": "limited",
+        "remaining": -10,
+        "limit_exceeded": true,
+        "usage_type_id": null,
+        "usage_type_name": null
+      }
+    }
+  },
+  {
+    "tool": "get_my_usage",
+    "kind": "output",
+    "valid": false,
+    "value": {
+      "ok": true,
+      "data": {
+        "scope": "user",
+        "period": "2026-11",
+        "currency": "USD",
+        "budget_policy": "historical",
+        "usage": 20,
+        "budget": 10,
+        "budget_limited": true,
+        "budget_mode": "limited",
+        "remaining": -10,
+        "limit_exceeded": true,
+        "usage_type_id": null,
+        "usage_type_name": null
+      }
+    }
+  },
+  {
+    "tool": "get_my_usage",
+    "kind": "output",
+    "valid": true,
+    "value": {
+      "ok": true,
+      "data": {
+        "scope": "user",
+        "period": "2026-11",
+        "currency": "USD",
+        "budget_policy": "current",
+        "usage": null,
+        "budget": null,
+        "budget_limited": null,
+        "budget_mode": "unknown",
+        "remaining": null,
+        "limit_exceeded": null,
+        "usage_type_id": null,
+        "usage_type_name": null
+      }
+    }
+  },
+  {
+    "tool": "get_my_group_usage",
+    "kind": "input",
+    "valid": true,
+    "value": {
+      "request": {
+        "group_code": "fixture-group",
+        "period": "2026-11"
+      }
+    }
+  },
+  {
+    "tool": "get_my_group_usage",
+    "kind": "input",
+    "valid": false,
+    "value": {
+      "request": {
+        "period": "2026-11"
+      }
+    }
+  },
+  {
+    "tool": "get_my_group_usage",
+    "kind": "input",
+    "valid": false,
+    "value": {
+      "request": {
+        "group_code": "fixture-group",
+        "user_id": "other-user"
+      }
+    }
+  },
+  {
+    "tool": "get_my_group_usage",
+    "kind": "output",
+    "valid": true,
+    "value": {
+      "ok": true,
+      "data": {
+        "scope": "group_user",
+        "period": "2026-11",
+        "currency": "USD",
+        "budget_policy": "current",
+        "usage": 0,
+        "budget": 0,
+        "budget_limited": true,
+        "budget_mode": "limited",
+        "remaining": 0,
+        "limit_exceeded": true,
+        "usage_type_id": null,
+        "usage_type_name": null,
+        "group_code": "fixture-group"
+      }
+    }
+  },
+  {
+    "tool": "get_my_group_usage",
+    "kind": "output",
+    "valid": true,
+    "value": {
+      "ok": true,
+      "data": {
+        "scope": "group_user",
+        "period": "2026-11",
+        "currency": "USD",
+        "budget_policy": "current",
+        "usage": 0,
+        "budget": null,
+        "budget_limited": false,
+        "budget_mode": "unlimited",
+        "remaining": null,
+        "limit_exceeded": false,
+        "usage_type_id": null,
+        "usage_type_name": null,
+        "group_code": "fixture-group"
+      }
+    }
+  },
+  {
+    "tool": "check_ennoia_execution_availability",
+    "kind": "input",
+    "valid": true,
+    "value": {
+      "request": {
+        "group_code": "fixture-group"
+      }
+    }
+  },
+  {
+    "tool": "check_ennoia_execution_availability",
+    "kind": "input",
+    "valid": true,
+    "value": {
+      "request": {
+        "group_code": "fixture-group",
+        "assistant_hash": "fixture-app"
+      }
+    }
+  },
+  {
+    "tool": "check_ennoia_execution_availability",
+    "kind": "input",
+    "valid": false,
+    "value": {
+      "request": {
+        "group_code": "fixture-group",
+        "period": "2026-11"
+      }
+    }
+  },
+  {
+    "tool": "check_ennoia_execution_availability",
+    "kind": "input",
+    "valid": false,
+    "value": {
+      "request": {
+        "group_code": "fixture-group",
+        "user_id": "other-user"
+      }
+    }
+  },
+  {
+    "tool": "check_ennoia_execution_availability",
+    "kind": "output",
+    "valid": true,
+    "value": {
+      "ok": true,
+      "data": {
+        "group_code": "fixture-group",
+        "assistant_hash": "fixture-app",
+        "allowed": false,
+        "exceeded": [
+          "GROUP_USER",
+          "USER"
+        ],
+        "error_code": 42907
+      }
+    }
+  },
+  {
+    "tool": "check_ennoia_execution_availability",
+    "kind": "output",
+    "valid": false,
+    "value": {
+      "ok": true,
+      "data": {
+        "group_code": "fixture-group",
+        "assistant_hash": "fixture-app",
+        "allowed": false,
+        "exceeded": [
+          "GROUP_USER",
+          "USER"
+        ],
+        "error_code": "42907"
+      }
+    }
+  },
+  {
+    "tool": "check_ennoia_execution_availability",
+    "kind": "output",
+    "valid": true,
+    "value": {
+      "ok": true,
+      "data": {
+        "group_code": "fixture-group",
+        "assistant_hash": null,
+        "allowed": true,
+        "exceeded": [],
+        "error_code": null
+      }
+    }
   }
 ]
